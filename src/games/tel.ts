@@ -4,7 +4,7 @@ import { say, sayAll } from '../audio.ts';
 import { el, picture, shuffle, praise, pickRandom, flash, heartPop, rainbowBar } from '../ui.ts';
 import type { Game } from './types.ts';
 
-const ROUNDS = 5;
+const ROUNDS = 8;
 const LEVEL_KEY = 'nora.countMax';
 
 export const countableWords = (t: Theme): Word[] => t.words.filter((w) => w.plural);

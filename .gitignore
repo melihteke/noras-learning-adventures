@@ -4,3 +4,4 @@ dist/
 *.local
 # Teacher report: contains other children's names and school details. Never commit.
 input.md
+art/sheets/

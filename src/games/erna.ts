@@ -3,7 +3,7 @@ import { say, sayAll } from '../audio.ts';
 import { el, shuffle, praise, wait, flash, heartPop, rainbowBar } from '../ui.ts';
 import type { Game } from './types.ts';
 
-const ROUNDS = 6;
+const ROUNDS = 8;
 
 export const ernaLevels = [
   { id: 'tot10', step: 1, max: 10, tile: '1 2 3', label: 'Next number up to 10' },

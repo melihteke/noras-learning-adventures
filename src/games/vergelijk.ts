@@ -2,7 +2,7 @@ import { say } from '../audio.ts';
 import { el, shuffle, pickRandom, praise, wait, flash, heartPop, rainbowBar } from '../ui.ts';
 import type { Game } from './types.ts';
 
-const ROUNDS = 6;
+const ROUNDS = 8;
 const things = ['🐘', '🦄', '🍎', '⭐', '🐻', '🎈', '🐟', '🌸', '🚗', '🧁'];
 const animals = ['🐶', '🐱', '🐰', '🐻', '🦊', '🐸', '🐷', '🐮', '🐼', '🐵'];
 

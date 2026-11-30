@@ -197,5 +197,47 @@ export const timeIcons = {
   ),
 };
 
-export const allIcons = { ...icons, ...timeIcons };
+const dot = (x: number, y: number, r: number, f: string) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const sq = (x: number, y: number, s: number, f: string) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="3" fill="${f}"/>`;
+
+export const newIcons = {
+  getal: svg(
+    `<rect x="6" y="18" width="88" height="28" rx="8" fill="#fff" stroke="#e6d6f2" stroke-width="3"/>` +
+      `<text x="32" y="39" font-size="17" fill="#ff922b">zeven</text><text x="72" y="39" font-size="17" fill="#3d9bf0">tien</text>` +
+      `<path d="M72 50 36 66M32 50l34 16" stroke="#9a8aa8" stroke-width="2.5" stroke-dasharray="4 3"/>` +
+      `<rect x="22" y="64" width="26" height="30" rx="6" fill="#3d9bf0"/><text x="35" y="88" font-size="24" fill="#fff">1</text>` +
+      `<rect x="52" y="64" width="26" height="30" rx="6" fill="#ff922b"/><text x="65" y="88" font-size="24" fill="#fff">7</text>`,
+  ),
+  zoekpatroon: svg(
+    `<rect x="8" y="10" width="84" height="22" rx="6" fill="#fff3bf"/>` + dot(22, 21, 7, '#ff5c5c') + sq(35, 14, 14, '#3d9bf0') + dot(60, 21, 7, '#ff5c5c') + sq(72, 14, 14, '#3d9bf0') +
+      [44, 70].map((y, r) => `<rect x="8" y="${y - 8}" width="84" height="20" rx="6" fill="#fff" stroke="${r ? '#45c45a' : '#e6d6f2'}" stroke-width="3"/>` +
+        (r ? dot(22, y + 2, 6, '#ff5c5c') + sq(36, y - 4, 12, '#3d9bf0') + dot(60, y + 2, 6, '#ff5c5c') + sq(73, y - 4, 12, '#3d9bf0')
+           : sq(16, y - 4, 12, '#3d9bf0') + dot(42, y + 2, 6, '#ff5c5c') + dot(60, y + 2, 6, '#ff5c5c') + sq(73, y - 4, 12, '#3d9bf0'))).join(''),
+  ),
+  stukje: svg(
+    `<rect x="10" y="10" width="80" height="80" rx="8" fill="#d0ebff"/><circle cx="34" cy="34" r="14" fill="#ffd43b"/><path d="M10 78l26-26 20 18 14-12 20 20v12H10z" fill="#69db7c"/>` +
+      `<rect x="50" y="50" width="40" height="40" fill="#fff" stroke="#f783ac" stroke-width="3" stroke-dasharray="5 3"/>` +
+      `<path d="M60 32h12a6 6 0 1 1 12 0h10v26H60z" fill="#9775fa" transform="translate(-4 -24) rotate(10 77 45)"/>`,
+  ),
+  weg: svg(
+    card(6, 30, 26, 34, '#fff', '#3d9bf0') + apple(19, 50, 0.55) + card(37, 30, 26, 34, '#fff', '#f783ac') + `<text x="50" y="54" font-size="20" fill="#f783ac">?</text>` +
+      card(68, 30, 26, 34, '#fff', '#3d9bf0') + cat(81, 48).replace('translate(81 48)', 'translate(81 48) scale(.6)'),
+  ),
+  schaduw: svg(
+    `<g transform="translate(30 50)"><path d="M0 -14c-9-6-22 0-20 14 2 13 11 20 20 16 9 4 18-3 20-16 2-14-11-20-20-14z" fill="#ff5c5c"/><path d="M2 -16c4-7 11-7 13-5-3 5-9 6-13 5z" fill="#45c45a"/></g>` +
+      `<path d="M50 50h8m-4-4 4 4-4 4" stroke="#4a3a5a" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+      `<g transform="translate(76 50)"><path d="M0 -14c-9-6-22 0-20 14 2 13 11 20 20 16 9 4 18-3 20-16 2-14-11-20-20-14z" fill="#4a3a5a"/><path d="M2 -16c4-7 11-7 13-5-3 5-9 6-13 5z" fill="#4a3a5a"/></g>`,
+  ),
+  draaien: svg(
+    `<path d="M24 70V34h12v24h16v12z" fill="#3d9bf0"/>` +
+      `<path d="M60 22a26 26 0 0 1 24 26" stroke="#9775fa" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M78 44l6 8 6-8" fill="#9775fa"/>` +
+      `<path d="M58 62h28v12H70v12H58z" fill="#3d9bf0" opacity=".55"/>`,
+  ),
+  doolhof: svg(
+    `<rect x="8" y="8" width="84" height="84" rx="8" fill="#fff" stroke="#9775fa" stroke-width="5"/>` +
+      `<path d="M8 30h50M30 30v22M80 8v40M52 52h28M52 52v22M8 74h22M74 74v18" stroke="#9775fa" stroke-width="5" stroke-linecap="round"/>` +
+      `<text x="19" y="25" font-size="14">🦄</text><text x="84" y="88" font-size="13">⭐</text>`,
+  ),
+};
+export const allIcons = { ...icons, ...timeIcons, ...newIcons };
 export type IconId = keyof typeof allIcons;

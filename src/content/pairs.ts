@@ -18,10 +18,11 @@ export interface PairSet {
   pairs: Pair[];
 }
 
+/** Picture from the generated library in public/img/pics/<key>.webp. */
 const item = (nl: string, pic: string): PairItem => ({
   id: nl.replace(/^(de|het) /i, '').normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase(),
   nl,
-  ...(pic.endsWith('.svg') ? { img: pic } : { emoji: pic }),
+  img: `pics/${pic}.webp`,
 });
 const pair = (a: PairItem, b: PairItem): Pair => ({ id: `${a.id}-${b.id}`, a, b });
 
@@ -31,14 +32,16 @@ export const pairSets: PairSet[] = [
     name: 'Thuis',
     icon: '☂️',
     pairs: [
-      pair(item('de regen', '🌧️'), item('de paraplu', '☂️')),
-      pair(item('de koe', '🐄'), item('de melk', '🥛')),
-      pair(item('de kip', '🐔'), item('het ei', '🥚')),
-      pair(item('de hond', '🐕'), item('het bot', '🦴')),
-      pair(item('de bij', '🐝'), item('de bloem', '🌻')),
-      pair(item('de sleutel', '🔑'), item('het slot', '🔒')),
-      pair(item('de voet', '🦶'), item('de sok', '🧦')),
-      pair(item('de brief', '✉️'), item('de brievenbus', '📮')),
+      pair(item('de regen', 'regen'), item('de paraplu', 'paraplu')),
+      pair(item('de koe', 'koe'), item('de melk', 'melk')),
+      pair(item('de kip', 'kip'), item('het ei', 'ei')),
+      pair(item('de hond', 'hond'), item('het bot', 'bot')),
+      pair(item('de bij', 'bij'), item('de zonnebloem', 'zonnebloem')),
+      pair(item('de sleutel', 'sleutel'), item('het slot', 'slot')),
+      pair(item('de voet', 'voet'), item('de sok', 'sok')),
+      pair(item('de muis', 'muis'), item('de kaas', 'kaas')),
+      pair(item('de pinguïn', 'pinguin'), item('de vis', 'vis')),
+      pair(item('de vogel', 'vogel'), item('het vogelhuisje', 'vogelhuisje')),
     ],
   },
   {
@@ -46,12 +49,12 @@ export const pairSets: PairSet[] = [
     name: 'Beroepen',
     icon: '👷',
     pairs: [
-      pair(item('de brandweerman', '🧑‍🚒'), item('het vuur', '🔥')),
-      pair(item('de dokter', '🧑‍⚕️'), item('de pleister', '🩹')),
-      pair(item('de kok', '🧑‍🍳'), item('de pan', '🍳')),
-      pair(item('de politieagent', '👮'), item('de politieauto', '🚓')),
-      pair(item('de boer', '🧑‍🌾'), item('de trekker', '🚜')),
-      pair(item('de juf', '👩‍🏫'), item('het boek', '📖')),
+      pair(item('de brandweerman', 'brandweerman'), item('het vuur', 'vuur')),
+      pair(item('de dokter', 'dokter'), item('de pleister', 'pleister')),
+      pair(item('de kok', 'kok'), item('de pan', 'pan')),
+      pair(item('de politieagent', 'politieagent'), item('de politieauto', 'politieauto')),
+      pair(item('de boer', 'boer'), item('de trekker', 'trekker')),
+      pair(item('de kapper', 'kapper'), item('de schaar', 'schaar')),
     ],
   },
   {
@@ -59,11 +62,12 @@ export const pairSets: PairSet[] = [
     name: 'Herfst',
     icon: '🍂',
     pairs: [
-      pair(item('de eekhoorn', '🐿️'), item('de eikel', 'eikel.svg')),
-      pair(item('de spin', '🕷️'), item('het spinnenweb', '🕸️')),
-      pair(item('de wind', '🌬️'), item('de vlieger', '🪁')),
-      pair(item('de uil', '🦉'), item('de maan', '🌙')),
-      pair(item('de egel', '🦔'), item('de blaadjes', '🍂')),
+      pair(item('de eekhoorn', 'eekhoorn'), item('de eikel', 'eikel')),
+      pair(item('de spin', 'spin'), item('het spinnenweb', 'spinnenweb')),
+      pair(item('de wind', 'wind'), item('de vlieger', 'vlieger')),
+      pair(item('de uil', 'uil'), item('de maan', 'maan')),
+      pair(item('de egel', 'egel'), item('de blaadjes', 'blaadjes')),
+      pair(item('de kabouter', 'kabouter'), item('de paddenstoel', 'paddenstoel')),
     ],
   },
   {
@@ -71,10 +75,22 @@ export const pairSets: PairSet[] = [
     name: 'Sinterklaas',
     icon: '🎁',
     pairs: [
-      pair(item('Piet', 'piet.svg'), item('de schoorsteen', 'schoorsteen.svg')),
-      pair(item('de chocoladeletter', '🍫'), item('de schoen', '👞')),
-      pair(item('de stoomboot', '🚢'), item('de zee', '🌊')),
-      pair(item('Sinterklaas', 'sinterklaas.svg'), item('het paard', '🐴')),
+      pair(item('Piet', 'piet'), item('de schoorsteen', 'schoorsteen')),
+      pair(item('de chocoladeletter', 'chocoladeletter'), item('de schoen', 'schoen')),
+      pair(item('de stoomboot', 'stoomboot'), item('de zee', 'zee')),
+      pair(item('Sinterklaas', 'sinterklaas'), item('het paard', 'paard')),
+      pair(item('de zak', 'zak'), item('het cadeau', 'cadeau')),
+    ],
+  },
+  {
+    id: 'winter',
+    name: 'Winter',
+    icon: '⛄',
+    pairs: [
+      pair(item('de sneeuwpop', 'sneeuwpop-neus'), item('de wortel', 'wortel')),
+      pair(item('de schaatsen', 'schaatsen'), item('het ijs', 'ijs')),
+      pair(item('de slee', 'slee'), item('de sneeuwheuvel', 'sneeuwheuvel')),
+      pair(item('de pinguïn', 'pinguin'), item('de vis', 'vis')),
     ],
   },
 ];

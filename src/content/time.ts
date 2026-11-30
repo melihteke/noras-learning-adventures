@@ -60,19 +60,26 @@ export const months: Month[] = [
   { id: 'december', season: 'winter', emoji: '🎄', info: 'December. Sinterklaas en Kerst!' },
 ];
 
-/** "Wat komt eerst?" Picture sequences in the right order, with the story told afterwards. */
+/** "Wat komt eerst?" Picture sequences (public/img/seq/<id>-1..3.webp) with the story told afterwards. */
 export interface Sequence {
   id: string;
-  steps: { nl: string; emoji: string }[];
+  steps: { nl: string }[];
   story: string;
 }
+const seq = (id: string, steps: string[], story: string): Sequence => ({ id, steps: steps.map((nl) => ({ nl })), story });
+export const seqImg = (id: string, i: number) => `seq/${id}-${i + 1}.webp`;
+
 export const sequences: Sequence[] = [
-  { id: 'kip', steps: [{ nl: 'het ei', emoji: '🥚' }, { nl: 'het kuikentje', emoji: '🐣' }, { nl: 'de kip', emoji: '🐔' }], story: 'Eerst is er een ei. Dan komt er een kuikentje uit. En dan wordt het een kip!' },
-  { id: 'bloem', steps: [{ nl: 'het plantje', emoji: '🌱' }, { nl: 'de plant', emoji: '🌿' }, { nl: 'de bloem', emoji: '🌻' }], story: 'Eerst een klein plantje. Dan groeit het. En dan is er een mooie bloem!' },
-  { id: 'dag', steps: [{ nl: 'de ochtend', emoji: '🌅' }, { nl: 'de middag', emoji: '☀️' }, { nl: 'de nacht', emoji: '🌙' }], story: 'Eerst is het ochtend. Dan is het middag. En dan is het nacht!' },
-  { id: 'school', steps: [{ nl: 'wakker worden', emoji: '🛏️' }, { nl: 'ontbijten', emoji: '🥣' }, { nl: 'naar school', emoji: '🏫' }], story: 'Eerst word je wakker. Dan eet je je ontbijt. En dan ga je naar school!' },
-  { id: 'aankleden', steps: [{ nl: 'de sokken', emoji: '🧦' }, { nl: 'de schoenen', emoji: '👟' }, { nl: 'naar buiten', emoji: '🌳' }], story: 'Eerst doe je je sokken aan. Dan je schoenen. En dan ga je naar buiten!' },
-  { id: 'sneeuwpop', steps: [{ nl: 'de sneeuw', emoji: '❄️' }, { nl: 'de sneeuwpop', emoji: '⛄' }, { nl: 'de zon', emoji: '☀️' }], story: 'Eerst valt er sneeuw. Dan maak je een sneeuwpop. En dan komt de zon en smelt hij!' },
-  { id: 'slapen', steps: [{ nl: 'in bad', emoji: '🛁' }, { nl: 'tanden poetsen', emoji: '🪥' }, { nl: 'slapen', emoji: '😴' }], story: 'Eerst ga je in bad. Dan poets je je tanden. En dan ga je lekker slapen!' },
-  { id: 'taart', steps: [{ nl: 'de eieren en de melk', emoji: '🥛' }, { nl: 'roeren', emoji: '🥣' }, { nl: 'de taart', emoji: '🎂' }], story: 'Eerst pak je eieren en melk. Dan ga je roeren. En dan heb je een taart!' },
+  seq('kip', ['het ei', 'het kuikentje', 'de kip'], 'Eerst is er een ei. Dan komt er een kuikentje uit. En dan wordt het een kip!'),
+  seq('bloem', ['het zaadje', 'het plantje', 'de zonnebloem'], 'Eerst stop je een zaadje in de grond. Dan groeit er een plantje. En dan is er een grote zonnebloem!'),
+  seq('vlinder', ['de rups', 'de cocon', 'de vlinder'], 'Eerst is er een rups. Dan maakt de rups een cocon. En dan komt er een mooie vlinder uit!'),
+  seq('kikker', ['het kikkerdril', 'het kikkervisje', 'de kikker'], 'Eerst is er kikkerdril in het water. Dan komt er een kikkervisje uit. En dan wordt het een kikker!'),
+  seq('dag', ['de ochtend', 'de middag', 'de nacht'], 'Eerst is het ochtend. Dan is het middag. En dan is het nacht!'),
+  seq('school', ['wakker worden', 'ontbijten', 'naar school'], 'Eerst word je wakker. Dan eet je je ontbijt. En dan ga je naar school!'),
+  seq('aankleden', ['de sokken aan', 'de schoenen aan', 'buiten spelen'], 'Eerst doe je je sokken aan. Dan je schoenen. En dan ga je buiten spelen!'),
+  seq('slapen', ['in bad', 'tanden poetsen', 'slapen'], 'Eerst ga je in bad. Dan poets je je tanden. En dan ga je lekker slapen!'),
+  seq('sneeuwpop', ['een sneeuwbal rollen', 'de sneeuwpop', 'de sneeuwpop smelt'], 'Eerst rol je een grote sneeuwbal. Dan maak je een sneeuwpop. En dan komt de zon en smelt hij!'),
+  seq('taart', ['de eieren en de melk', 'roeren', 'de taart'], 'Eerst pak je eieren, meel en melk. Dan ga je roeren. En dan heb je een taart!'),
+  seq('appel', ['de appel', 'een hap', 'het klokhuis'], 'Eerst heb je een hele appel. Dan neem je een hap. En dan is alleen het klokhuis over!'),
+  seq('ballon', ['de ballon', 'opblazen', 'pang!'], 'Eerst is de ballon nog klein. Dan blaas je hem op. En dan… pang! Hij is kapot!'),
 ];

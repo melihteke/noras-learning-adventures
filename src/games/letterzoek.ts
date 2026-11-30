@@ -5,7 +5,7 @@ import { el, picture, shuffle, pickRandom, praise, wait, flash, heartPop, rainbo
 import { letterRounds } from './beginklank.ts';
 import type { Game } from './types.ts';
 
-const ROUNDS = 8;
+const ROUNDS = 10;
 /** Letters that look alike (mirror images); kept apart so recognition is fair at this age. */
 const lookAlike = [['b', 'd', 'p', 'q'], ['n', 'u'], ['m', 'w']];
 const looksLike = (a: string, b: string) => lookAlike.some((s) => s.includes(a) && s.includes(b));

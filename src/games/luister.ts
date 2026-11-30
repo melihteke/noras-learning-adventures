@@ -4,7 +4,7 @@ import { say, sayAll } from '../audio.ts';
 import { el, picture, shuffle, praise, wait, flash, heartPop, rainbowBar } from '../ui.ts';
 import type { Game } from './types.ts';
 
-const ROUNDS = 8;
+const ROUNDS = 10;
 
 export const luisterGame: Game = ({ stage, subId, alive, answer, finish }) => {
   const theme = themes.find((t) => t.id === subId)!;

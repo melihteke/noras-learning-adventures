@@ -1,12 +1,12 @@
 import { keys } from '../content/lines.ts';
-import { sequences, type Sequence } from '../content/time.ts';
+import { sequences, seqImg, type Sequence } from '../content/time.ts';
 import { say, sayAll } from '../audio.ts';
-import { el, shuffle, praise, wait, flash, heartPop, rainbowBar } from '../ui.ts';
+import { el, picture, shuffle, praise, wait, flash, heartPop, rainbowBar } from '../ui.ts';
 import type { Game } from './types.ts';
 
 /** "Wat komt eerst?" Tap the pictures in the order they happen; then hear the story. */
 export const eerstGame: Game = ({ stage, alive, answer, finish }) => {
-  const ROUNDS = 5;
+  const ROUNDS = 6;
   const order = shuffle(sequences).slice(0, ROUNDS);
   let round = 0;
   let seq: Sequence;
@@ -26,18 +26,19 @@ export const eerstGame: Game = ({ stage, alive, answer, finish }) => {
     stage.replaceChildren(
       rainbowBar(round - 1, ROUNDS),
       el('div', { class: 'seq-slots' }, ...slots),
-      el('div', { class: 'cards cards-3' }, ...options.map(({ st, i }) => card(st.emoji, i, slots))),
+      el('div', { class: 'cards cards-3' }, ...options.map(({ i }) => card(i, slots))),
     );
     ask();
   }
 
-  function card(emoji: string, index: number, slots: HTMLElement[]) {
-    const b = el('button', { class: 'card', 'aria-label': seq.steps[index].nl }, el('span', { class: 'pic' }, emoji));
+  function card(index: number, slots: HTMLElement[]) {
+    const pic = () => picture({ img: seqImg(seq.id, index) }, seq.steps[index].nl);
+    const b = el('button', { class: 'card seq-card', 'aria-label': seq.steps[index].nl }, pic());
     b.addEventListener('click', async () => {
       if (busy || b.classList.contains('used')) return;
       if (index === placed) {
         b.classList.add('used');
-        slots[placed].replaceChildren(el('span', { class: 'pic' }, emoji), el('b', {}, String(placed + 1)));
+        slots[placed].replaceChildren(pic(), el('b', {}, String(placed + 1)));
         slots[placed].classList.add('filled');
         placed++;
         busy = true;

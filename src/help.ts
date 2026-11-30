@@ -38,7 +38,9 @@ export const help = {
   memory: {
     title: 'Memory',
     html: `<p>Turn over two cards to find matching pictures. Each card says its Dutch word.</p>
-      <ul><li>Tip: ask Nora to say the word before turning over the second card.</li></ul>`,
+      <ul><li>Grid size buttons at the top: 2×4 (4 pairs), 3×4, 4×4, 3×8 and 4×8 (16 pairs). Bigger grids add
+        pictures from the other themes. The choice is remembered on this device.</li>
+      <li>Tip: ask Nora to say the word before turning over the second card.</li></ul>`,
   },
   tel: {
     title: 'Tel mee (Count along)',
@@ -78,6 +80,8 @@ export const help = {
       <ul>
         <li>She can tap every picture to count them all; the app counts out loud.</li>
         <li>Then she taps the answer. 🖐️ = up to 5, 🖐️🖐️ = up to 10.</li>
+        <li>Buttons at the top choose what is shown: <b>🍎 &amp; 1+2</b> pictures and the written sum, <b>🍎</b> only
+          pictures, <b>1+2</b> only the written sum (no pictures to count). Remembered on this device.</li>
         <li>Tip: use real objects or fingers too.</li>
       </ul>`,
   },
@@ -88,6 +92,7 @@ export const help = {
       <ul>
         <li>She counts the pictures that are left (the faded ones are gone) and taps the answer.</li>
         <li>🖐️ = up to 5, 🖐️🖐️ = up to 10.</li>
+        <li>Same view buttons as Plussommen: pictures + numbers, only pictures, only numbers.</li>
       </ul>`,
   },
   honderd: {
@@ -114,7 +119,8 @@ export const help = {
     title: 'Patronen (Patterns)',
     html: `<p>A row of colours or shapes repeats (e.g. red, blue, red, blue, ?). Nora taps what comes next.</p>
       <ul>
-        <li>Levels: colours AB, shapes AB, AAB/ABB, ABC.</li>
+        <li>Levels: colours AB, shapes AB, AAB/ABB, AABB/ABBA, ABC, picture patterns, and "Wat mist er?" where the
+          gap is somewhere in the middle of the row.</li>
         <li>After a correct answer the app says the colour (<em>rood, blauw…</em>) or shape
           (<em>de cirkel, het vierkant, de driehoek, de ster, het hart</em>), which are words from the school list.</li>
         <li>Tip: say the pattern out loud together, e.g. "rood, blauw, rood, blauw…".</li>
@@ -172,8 +178,9 @@ export const help = {
   },
   eerst: {
     title: 'Wat komt eerst? (What comes first?)',
-    html: `<p>Three pictures of something that happens in order (egg → chick → chicken, morning → afternoon → night,
-      bath → brush teeth → sleep…). Nora taps them in the right order; they fill slots 1, 2, 3.
+    html: `<p>Three pictures of something that happens in order (egg → chick → chicken, caterpillar → cocoon → butterfly,
+      frogspawn → tadpole → frog, seed → sprout → sunflower, waking up → breakfast → school, bath → teeth → sleep…).
+      Nora taps them in the right order; they fill slots 1, 2, 3.
       Then the app tells the little story: <em>"Eerst… Dan… En dan…"</em>.</p>
       <p>This practises the "first, then, then" storytelling the teacher works on (vertelvis).
       Tip: let Nora retell the story herself using <em>eerst, dan, en dan</em>.</p>`,
@@ -187,6 +194,58 @@ export const help = {
           The first one is next to the door. (<em>de rij</em>, <em>eerste</em>, <em>laatste</em> are words from the school list.)</li>
       </ul>`,
   },
+  getal: {
+    title: 'Getallen bouwen (Building numbers)',
+    html: `<p>Dutch says the <b>units first</b>: <em>zeventien</em> = "seven-ten" = 17, <em>zevenentwintig</em> =
+      "seven-and-twenty" = 27. But we <b>write</b> the tens first. That is why 27 and 72 are easy to mix up.</p>
+      <ul>
+        <li>The app says a number; the word is shown split in colours: <span style="color:#ff922b">zeven</span>
+          <span style="color:#3d9bf0">tien</span>.</li>
+        <li>Nora picks the number. One option is always the "swapped" number (71 instead of 17).</li>
+        <li>After the answer the app explains the rule: <em>"Zeventien eindigt op tien. Dus schrijf je eerst een één,
+          en dan een zeven."</em></li>
+        <li>The rule: …tien → starts with <b>1</b>, …twintig → <b>2</b>, …dertig → <b>3</b>, …veertig → <b>4</b>,
+          …vijftig → <b>5</b>, …zestig → <b>6</b>, …zeventig → <b>7</b>, …tachtig → <b>8</b>, …negentig → <b>9</b>.</li>
+        <li>11 (elf) and 12 (twaalf) are irregular and not in this game.</li>
+      </ul>`,
+  },
+  zoekpatroon: {
+    title: 'Zoek hetzelfde (Find the same pattern)',
+    html: `<p>The row at the top (next to 🔍) is the pattern. Below are rows that look almost the same: two items
+      swapped, one item different, reversed or shifted. Nora taps the row that is <b>exactly</b> the same.</p>
+      <p>Levels: 4, 6, 9 or 12 rows to choose from.</p>`,
+  },
+  stukje: {
+    title: 'Puzzelstukje (Missing piece)',
+    html: `<p>A picture is missing one piece. Nora picks the piece that fits: the other options are a different
+      part of the same picture, a piece from another picture, or (9 pieces) the right piece upside down.</p>`,
+  },
+  weg: {
+    title: 'Wat is weg? (What is gone?)',
+    html: `<p>The app shows 3–5 pictures and names them. "Ogen dicht!" (eyes closed): the pictures are covered and
+      one disappears. Nora picks the missing one. Trains memory and vocabulary.</p>
+      <p>Tip: let her close her eyes for real, and say the names together first.</p>`,
+  },
+  schaduw: {
+    title: 'Welke schaduw? (Which shadow?)',
+    html: `<p>Match a picture with its black shadow (silhouette). Every second round it's reversed: the shadow is
+      shown and she picks the picture.</p>`,
+  },
+  draaien: {
+    title: 'Draaien (Rotate)',
+    html: `<p>A picture with a turning arrow. Which option shows the same picture turned?</p>
+      <ul>
+        <li><b>op zijn kop</b> (upside down, half turn): wrong options are a mirror image and a quarter turn.</li>
+        <li><b>kwartslag</b> (quarter turn to the right ↻): wrong options are turned the other way, upside down or mirrored.</li>
+      </ul>
+      <p>After a correct answer the picture slowly turns, so she can see it. Tip: turn a real toy or book together.</p>`,
+  },
+  doolhof: {
+    title: 'Doolhof (Maze)',
+    html: `<p>Drag the unicorn 🦄 with a finger through the maze to the star ⭐ (top-left to bottom-right).
+      Tapping the square next to the unicorn also works. It can't walk through walls. Three mazes per game;
+      sizes 4×4, 6×6 and 8×8.</p>`,
+  },
   progress: {
     title: 'Progress',
     html: `<p>This page shows where Nora is:</p>
@@ -195,7 +254,7 @@ export const help = {
         <li><b>Table</b>: times finished, first-try accuracy and when she last played it.</li>
         <li><b>Letters</b>: grey = not opened, yellow = explored, purple = practising, green = learned
           (5+ correct, 80%+ accuracy).</li>
-        <li><b>Stickers</b>: unlocked with stars (finished games).</li>
+        <li><b>Stickers</b>: 32 original stickers. One for each of the first 10 finished games, then one every 2.</li>
       </ul>
       <p>Progress is stored on this device/browser only.</p>`,
   },

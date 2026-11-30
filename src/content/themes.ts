@@ -1,3 +1,5 @@
+import { PICS } from './pics.ts';
+
 export interface Word {
   id: string;
   /** Dutch word with article, exactly as spoken: "de egel". */
@@ -19,7 +21,7 @@ export interface Theme {
   words: Word[];
 }
 
-export const themes: Theme[] = [
+const rawThemes: Theme[] = [
   {
     id: 'school',
     name: 'School',
@@ -157,6 +159,12 @@ export const themes: Theme[] = [
   },
 ];
 
+/** Use the illustration library where a word has one (the school theme keeps its own everyday pictures). */
+export const themes: Theme[] = rawThemes.map((t) => ({
+  ...t,
+  words: t.words.map((w) => (t.id !== 'school' && PICS.has(w.id) ? { ...w, img: `pics/${w.id}.webp`, emoji: undefined } : w)),
+}));
+
 /** Fixed spoken phrases, keyed by id. */
 export const phrases = {
   hallo: 'Hallo Nora! Wat wil je spelen?',
@@ -225,6 +233,24 @@ export const phrases = {
   minste: 'Waar zijn er het minst?',
   eerste: 'Wie is de eerste in de rij?',
   laatste: 'Wie is de laatste in de rij?',
+  gameGetal: 'Getallen bouwen',
+  welkGetal: 'Welk getal hoor je?',
+  gameZoekPatroon: 'Zoek hetzelfde',
+  zoekPatroon: 'Zoek precies hetzelfde patroon.',
+  patroonGat: 'Wat mist er in het patroon?',
+  gameStukje: 'Puzzelstukje',
+  stukjeVraag: 'Welk stukje past erin?',
+  gameWeg: 'Wat is weg?',
+  kijkGoed: 'Kijk goed naar de plaatjes.',
+  ogenDicht: 'Ogen dicht!',
+  watIsWeg: 'Wat is er weg?',
+  gameSchaduw: 'Welke schaduw?',
+  schaduwVraag: 'Welke schaduw hoort bij dit plaatje?',
+  gameDraaien: 'Draaien',
+  draaiHalf: 'Hoe ziet het eruit als we het op zijn kop zetten?',
+  draaiKwart: 'Hoe ziet het eruit als we het een kwartslag draaien?',
+  gameDoolhof: 'Het doolhof',
+  doolhofIntro: 'Help de eenhoorn naar de ster! Veeg met je vinger door het doolhof.',
 } as const;
 
 export type PhraseId = keyof typeof phrases;

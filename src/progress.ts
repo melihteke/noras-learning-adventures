@@ -104,21 +104,10 @@ export function letterLevel(x: string): 0 | 1 | 2 | 3 {
 
 export interface Sticker {
   stars: number;
-  emoji: string;
+  img: string;
 }
-export const stickers: Sticker[] = [
-  { stars: 1, emoji: '🦄' },
-  { stars: 3, emoji: '🌈' },
-  { stars: 5, emoji: '💖' },
-  { stars: 8, emoji: '🧚' },
-  { stars: 11, emoji: '🦋' },
-  { stars: 15, emoji: '👑' },
-  { stars: 20, emoji: '🎠' },
-  { stars: 25, emoji: '🍭' },
-  { stars: 30, emoji: '🌸' },
-  { stars: 40, emoji: '🧁' },
-  { stars: 50, emoji: '🏰' },
-  { stars: 65, emoji: '🐉' },
-  { stars: 80, emoji: '🪐' },
-  { stars: 100, emoji: '🌟' },
-];
+/** 32 original stickers (public/img/stickers/s01–s32). One per star for the first 10, then one every 2 stars. */
+export const stickers: Sticker[] = Array.from({ length: 32 }, (_, i) => ({
+  stars: i < 10 ? i + 1 : 10 + (i - 9) * 2,
+  img: `stickers/s${String(i + 1).padStart(2, '0')}.webp`,
+}));

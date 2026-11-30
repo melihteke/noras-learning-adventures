@@ -1,11 +1,19 @@
 import { keys } from '../content/lines.ts';
 import { say, sayAll } from '../audio.ts';
-import { el, shuffle, pickRandom, praise, wait, flash, heartPop, rainbowBar } from '../ui.ts';
+import { el, picture, shuffle, pickRandom, praise, wait, flash, heartPop, rainbowBar } from '../ui.ts';
 import { numberOptions } from './tel.ts';
 import type { Game } from './types.ts';
 
-const ROUNDS = 6;
-const things = ['🦄', '⭐', '💖', '🍎', '🎈', '🧁', '🍓', '🦋', '🌸', '🐣', '🍭', '🐞', '🌰', '🍄'];
+const ROUNDS = 10;
+const things = ['bij', 'eikel', 'ei', 'cadeau', 'vis', 'vogel', 'uil', 'egel', 'paddenstoel', 'wortel', 'kaas', 'zonnebloem'];
+
+/** What the sum shows: pictures and numbers, only pictures, or only numbers. Stored per device. */
+export const mathViews = [
+  { id: 'both', label: '🍎 & 1+2' },
+  { id: 'pics', label: '🍎' },
+  { id: 'numbers', label: '1+2' },
+] as const;
+const VIEW_KEY = 'nora.mathView';
 
 export const mathLevels = [
   { id: 'plus5', op: 'plus', max: 5, label: 'Addition up to 5' },
@@ -27,6 +35,7 @@ export const mathGame: Game = ({ stage, subId, alive, answer, finish }) => {
   const level = mathLevels.find((l) => l.id === subId)!;
   const plus = level.op === 'plus';
   const sums = makeSums(level.op, level.max);
+  stage.dataset.view = localStorage.getItem(VIEW_KEY) ?? 'both';
   let round = 0;
   let a = 0;
   let b = 0;
@@ -45,7 +54,7 @@ export const mathGame: Game = ({ stage, subId, alive, answer, finish }) => {
     let counted = 0;
 
     const item = (gone = false) => {
-      const it = el('button', { class: `count-item small${gone ? ' to-go' : ''}`, 'aria-label': thing }, thing);
+      const it = el('button', { class: `count-item small${gone ? ' to-go' : ''}`, 'aria-label': thing }, picture({ img: `pics/${thing}.webp` }, thing));
       it.addEventListener('click', () => {
         if (it.classList.contains('counted') || it.classList.contains('gone') || locked) return;
         counted++;
@@ -77,12 +86,27 @@ export const mathGame: Game = ({ stage, subId, alive, answer, finish }) => {
     }
 
     stage.replaceChildren(
+      viewBar(),
       rainbowBar(round - 1, ROUNDS),
       scene,
       el('div', { class: 'sum-line' }, `${a} ${plus ? '+' : '−'} ${b} = `, answerBox),
       el('div', { class: 'numbers' }, ...numberOptions(result(), level.max).map((n) => numberButton(n, answerBox))),
     );
     ask();
+  }
+
+  function viewBar() {
+    const bar = el('div', { class: 'opt-bar' });
+    for (const v of mathViews) {
+      const b = el('button', { class: `opt${stage.dataset.view === v.id ? ' on' : ''}` }, v.label);
+      b.addEventListener('click', () => {
+        stage.dataset.view = v.id;
+        localStorage.setItem(VIEW_KEY, v.id);
+        bar.querySelectorAll('.opt').forEach((o) => o.classList.toggle('on', o === b));
+      });
+      bar.append(b);
+    }
+    return bar;
   }
 
   function numberButton(n: number, answerBox: HTMLElement) {

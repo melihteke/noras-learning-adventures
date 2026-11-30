@@ -7,7 +7,7 @@ import type { Game } from './types.ts';
 /** "Wat hoort bij de regen?" Pick the picture that belongs with the shown one. */
 export const hoortGame: Game = ({ stage, subId, alive, answer, finish }) => {
   const set = pairSets.find((s) => s.id === subId)!;
-  const order = shuffle(set.pairs).slice(0, 6);
+  const order = shuffle(set.pairs).slice(0, 8);
   let round = 0;
   let current: Pair;
   let locked = false;

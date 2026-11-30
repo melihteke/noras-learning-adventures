@@ -559,3 +559,83 @@ img.pic { width: 1.1em; height: 1.1em; object-fit: contain; pointer-events: none
 .queue .compare-card { width: min(17vw, 130px); font-size: min(10vw, 72px); }
 .home .continue .tile-svg { width: 56px; padding: 6px; }
 .queue-arrow { font-size: 40px; color: var(--accent-dark); font-weight: 800; }
+
+/* ---------- v0.5 ---------- */
+img.pic { width: 1.2em; height: 1.2em; }
+.seq-card img.pic, .seq-slot img.pic { width: 1.35em; height: 1.35em; }
+
+/* Option bars (memory size, math view) */
+.opt-bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.opt { font-size: 18px; font-weight: 800; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: 0 3px 0 var(--shadow); color: #7a6a8a; }
+.opt.on { background: var(--accent-dark); color: #fff; box-shadow: 0 3px 0 #6a3fb5; }
+
+/* Math view modes */
+.stage[data-view='numbers'] .sum-scene { display: none; }
+.stage[data-view='numbers'] .sum-line { font-size: 84px; }
+.stage[data-view='pics'] .sum-line { display: none; }
+
+/* Memory sizes */
+.memory { width: min(96vw, 900px); }
+.memory.cols-8 { width: min(98vw, 1100px); gap: 8px; }
+.memory .mcard { font-size: min(calc((100vh - 230px) / var(--rows) * 0.55), 84px); }
+.memory.cols-8 .mcard { font-size: min(calc((100vh - 230px) / var(--rows) * 0.5), 5.5vw); }
+.memory.cols-8 .mcard .back, .memory.cols-8 .mcard .front { border-radius: 14px; }
+
+/* Getallen bouwen */
+.num-build { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.num-build .ear { font-size: 48px; }
+.num-word { font-size: clamp(30px, 6vmin, 56px); font-weight: 800; background: #fff; border-radius: 22px; padding: 10px 22px; box-shadow: 0 5px 0 var(--shadow); }
+.part-unit { color: #ff922b; }
+.part-join { color: #9a8aa8; font-weight: 600; }
+.part-ten { color: #3d9bf0; }
+.num-digits { display: flex; gap: 8px; }
+.digit { display: grid; place-items: center; width: 80px; height: 96px; border-radius: 18px; font-size: 60px; font-weight: 800; color: #fff; }
+.digit.ten { background: #3d9bf0; }
+.digit.unit { background: #ff922b; }
+.num-digits.solved { animation: pop 0.4s; }
+.num.wide { width: 130px; border-radius: 34px; }
+
+/* Zoek hetzelfde */
+.zoek-target { display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-radius: 22px; background: #fff3bf; box-shadow: 0 5px 0 #f0d98c; }
+.zoek-eye { font-size: 40px; }
+.zoek-row { display: flex; gap: 6px; }
+.zoek-target .p-item { width: min(9vw, 64px); }
+.zoek-grid { display: grid; gap: 12px; width: min(96vw, 900px); }
+.zoek-option { padding: 10px; border-radius: 18px; background: #fff; box-shadow: 0 5px 0 var(--shadow); display: flex; justify-content: center; }
+.zoek-option .p-item { width: min(6vw, 48px); }
+.p-item img { width: 100%; height: 100%; object-fit: contain; }
+.p-big img { width: 100%; height: 100%; object-fit: contain; }
+.p-mini img { width: 25%; height: auto; }
+
+/* Puzzelstukje */
+.piece-board { display: grid; gap: 3px; width: min(46vmin, 300px); aspect-ratio: 1; padding: 6px; border-radius: 20px; background: #fff; box-shadow: 0 6px 0 var(--shadow); }
+.piece { display: block; width: 100%; aspect-ratio: 1; border-radius: 6px; background-repeat: no-repeat; background-color: #fff; }
+.piece.hole { display: grid; place-items: center; border: 4px dashed var(--pink); background: #ffe3f1; color: var(--pink); font-size: 40px; font-weight: 800; }
+.piece.placed { animation: pop 0.4s; box-shadow: 0 0 0 3px var(--good); }
+.quiz-card .piece { width: 70%; box-shadow: 0 0 0 2px #e6d6f2; }
+
+/* Wat is weg? */
+.weg-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; min-height: 140px; transition: filter 0.4s; }
+.weg-card { display: grid; place-items: center; width: min(17vw, 140px); aspect-ratio: 1; font-size: min(10vw, 80px); }
+.weg-row.curtain { filter: blur(18px) brightness(1.4); }
+.weg-q { font-size: 40px; }
+
+/* Schaduw & Draaien */
+.big-card { display: grid; place-items: center; width: min(34vw, 210px); aspect-ratio: 1; font-size: min(18vw, 120px); position: relative; }
+.pic.shadow { filter: brightness(0) opacity(0.85); }
+.turn-src .turn-arrow { position: absolute; right: -14px; top: -14px; font-size: 44px; background: #fff; border-radius: 50%; width: 60px; height: 60px; display: grid; place-items: center; box-shadow: 0 3px 0 var(--shadow); }
+.quiz-card .pic { transition: transform 0.3s; }
+
+/* Doolhof */
+.maze { display: grid; width: min(92vw, calc(100vh - 210px), 640px); aspect-ratio: 1; background: #fff; border: 6px solid var(--accent-dark); border-radius: 16px; touch-action: none; }
+.maze-cell { position: relative; display: grid; place-items: center; border: 0 solid var(--accent-dark); border-width: 3px; font-size: min(7vw, 52px); }
+.maze-cell.trail { background: #f3e8ff; }
+.maze-uni, .maze-goal { line-height: 1; pointer-events: none; }
+.maze-goal { animation: pulse 1.4s infinite; }
+
+/* Stickers */
+img.sticker { width: 96px; height: 96px; object-fit: contain; padding: 4px; background: #fff; border-radius: 22px; box-shadow: 0 4px 0 var(--shadow); }
+.sticker.locked { width: 96px; height: 96px; }
+.sticker-book { gap: 12px; }
+img.new-sticker { width: min(50vmin, 320px); height: auto; animation: spinIn 1s ease-out; filter: drop-shadow(0 0 24px #ffd43b); }
+.num-word span + span { margin-left: 6px; }

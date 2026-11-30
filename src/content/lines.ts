@@ -40,6 +40,7 @@ export const keys = {
   month: (id: string) => `mo-${id}`,
   seqStory: (id: string) => `rs-${id}`,
   seqStep: (id: string, i: number) => `ri-${id}-${i}`,
+  numEx: (n: number) => `nx-${n}`,
 };
 
 export const MATH_MAX = 10;
@@ -129,6 +130,13 @@ export function allLines(): { key: string; text: string }[] {
   for (const q of sequences) {
     add(keys.seqStory(q.id), q.story);
     q.steps.forEach((st, i) => add(keys.seqStep(q.id, i), st.nl));
+  }
+  for (let n = 13; n <= 99; n++) {
+    if (n % 10 === 0) continue;
+    const t = Math.floor(n / 10);
+    const u = n % 10;
+    const ending = t === 1 ? 'tien' : tens[t];
+    add(keys.numEx(n), `${cap(numberWord(n))} eindigt op ${ending}. Dus schrijf je eerst een ${numberWord(t)}, en dan een ${numberWord(u)}.`);
   }
   return lines;
 }

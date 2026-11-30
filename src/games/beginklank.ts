@@ -4,7 +4,7 @@ import { say, sayAll } from '../audio.ts';
 import { el, picture, shuffle, pickRandom, praise, wait, flash, heartPop, rainbowBar } from '../ui.ts';
 import type { Game } from './types.ts';
 
-const ROUNDS = 8;
+const ROUNDS = 10;
 
 /** Rounds spread evenly over the group's letters, shuffled. */
 export function letterRounds(groupId: string, rounds: number): string[] {

@@ -22,6 +22,10 @@ import { weekGame, schoolThuisGame, dagErnaGame } from './games/week.ts';
 import { seizoenenGame, welkSeizoenGame, jaarGame } from './games/seizoen.ts';
 import { eerstGame } from './games/eerst.ts';
 import { vergelijkGame, compareLevels } from './games/vergelijk.ts';
+import { getalGame, getalLevels } from './games/getal.ts';
+import { zoekPatroonGame, zoekLevels } from './games/zoekpatroon.ts';
+import { stukjeGame, stukjeLevels, wegGame, wegLevels, schaduwGame, draaiGame, draaiLevels } from './games/denken.ts';
+import { doolhofGame, doolhofLevels } from './games/doolhof.ts';
 import type { Game, Sub } from './games/types.ts';
 
 type WorldId = 'woorden' | 'letters' | 'tellen' | 'rekenen' | 'tijd' | 'puzzelen';
@@ -71,11 +75,20 @@ const ernaSubs: Sub[] = ernaLevels.map((l) => ({ id: l.id, label: l.label, capti
 const patternSubs: Sub[] = patternLevels.map((l) => ({
   id: l.id,
   label: l.label,
-  caption: { kleur: 'Kleuren', vorm: 'Vormen', aab: 'A A B', abc: 'A B C' }[l.id],
+  caption: l.caption,
   tile: () => patternTile(l.id),
 }));
 const pairSubs: Sub[] = pairSets.map((s) => ({ id: s.id, label: s.name, caption: s.name, tile: emojiTile(s.icon) }));
 const compareSubs: Sub[] = compareLevels.map((l) => ({ id: l.id, label: l.label, caption: l.caption, tile: emojiTile(l.tile) }));
+type Level = { id: string; caption: string; label: string };
+const levelSubs = (levels: readonly Level[], tile: (l: Level) => Node): Sub[] =>
+  levels.map((l) => ({ id: l.id, label: l.label, caption: l.caption, tile: () => tile(l) }));
+const getalSubs = levelSubs(getalLevels, (l) => textTile((l as (typeof getalLevels)[number]).tile)());
+const zoekSubs = levelSubs(zoekLevels, (l) => textTile(l.caption)());
+const stukjeSubs = levelSubs(stukjeLevels, (l) => textTile(l.id === 'vier' ? '▦' : '▩')());
+const wegSubs = levelSubs(wegLevels, (l) => textTile('🖼️'.repeat((l as (typeof wegLevels)[number]).n))());
+const draaiSubs = levelSubs(draaiLevels, (l) => emojiTile(l.id === 'kop' ? '🙃' : '↪️')());
+const doolhofSubs = levelSubs(doolhofLevels, (l) => textTile(`${(l as (typeof doolhofLevels)[number]).size}×${(l as (typeof doolhofLevels)[number]).size}`)());
 const single = (label: string): Sub[] => [{ id: 'all', label, tile: () => el('span') }];
 
 const games: GameInfo[] = [
@@ -87,6 +100,7 @@ const games: GameInfo[] = [
   { id: 'tel', world: 'tellen', icon: 'tel', nl: 'Tel mee', nameKey: 'p-gameTel', label: 'Count objects', helpId: 'tel', play: telGame, subs: themeSubs((t) => countableWords(t).length > 0) },
   { id: 'honderd', world: 'tellen', icon: 'honderd', nl: 'Honderdveld', nameKey: 'p-gameHonderd', label: 'Hundred chart', helpId: 'honderd', play: honderdGame, subs: single('1–100') },
   { id: 'erna', world: 'tellen', icon: 'erna', nl: 'Wat komt erna?', nameKey: 'p-gameErna', label: 'Next number', helpId: 'erna', play: ernaGame, subs: ernaSubs },
+  { id: 'getal', world: 'tellen', icon: 'getal', nl: 'Getallen bouwen', nameKey: 'p-gameGetal', label: 'Build numbers (…tien, …twintig)', helpId: 'getal', play: getalGame, subs: getalSubs },
   { id: 'plus', world: 'rekenen', icon: 'plus', nl: 'Plussommen', nameKey: 'p-gamePlus', label: 'Addition', helpId: 'plus', play: mathGame, subs: mathSubs('plus') },
   { id: 'min', world: 'rekenen', icon: 'min', nl: 'Minsommen', nameKey: 'p-gameMin', label: 'Subtraction', helpId: 'min', play: mathGame, subs: mathSubs('min') },
   { id: 'vergelijk', world: 'rekenen', icon: 'vergelijk', nl: 'Vergelijken', nameKey: 'p-gameVergelijk', label: 'Compare', helpId: 'vergelijk', play: vergelijkGame, subs: compareSubs },
@@ -99,6 +113,12 @@ const games: GameInfo[] = [
   { id: 'patroon', world: 'puzzelen', icon: 'patroon', nl: 'Patronen', nameKey: 'p-gamePatroon', label: 'Patterns', helpId: 'patroon', play: patroonGame, subs: patternSubs },
   { id: 'hoort', world: 'puzzelen', icon: 'hoort', nl: 'Wat hoort bij elkaar?', nameKey: 'p-gameHoort', label: 'What goes together', helpId: 'hoort', play: hoortGame, subs: pairSubs },
   { id: 'eerst', world: 'puzzelen', icon: 'eerst', nl: 'Wat komt eerst?', nameKey: 'p-gameEerst', label: 'What comes first?', helpId: 'eerst', play: eerstGame, subs: single('Order of events') },
+  { id: 'zoekpatroon', world: 'puzzelen', icon: 'zoekpatroon', nl: 'Zoek hetzelfde', nameKey: 'p-gameZoekPatroon', label: 'Find the same pattern', helpId: 'zoekpatroon', play: zoekPatroonGame, subs: zoekSubs },
+  { id: 'stukje', world: 'puzzelen', icon: 'stukje', nl: 'Puzzelstukje', nameKey: 'p-gameStukje', label: 'Missing piece', helpId: 'stukje', play: stukjeGame, subs: stukjeSubs },
+  { id: 'weg', world: 'puzzelen', icon: 'weg', nl: 'Wat is weg?', nameKey: 'p-gameWeg', label: 'What is gone?', helpId: 'weg', play: wegGame, subs: wegSubs },
+  { id: 'schaduw', world: 'puzzelen', icon: 'schaduw', nl: 'Welke schaduw?', nameKey: 'p-gameSchaduw', label: 'Shadows', helpId: 'schaduw', play: schaduwGame, subs: single('Shadows') },
+  { id: 'draaien', world: 'puzzelen', icon: 'draaien', nl: 'Draaien', nameKey: 'p-gameDraaien', label: 'Rotate', helpId: 'draaien', play: draaiGame, subs: draaiSubs },
+  { id: 'doolhof', world: 'puzzelen', icon: 'doolhof', nl: 'Doolhof', nameKey: 'p-gameDoolhof', label: 'Maze', helpId: 'doolhof', play: doolhofGame, subs: doolhofSubs },
 ];
 const app = document.getElementById('app')!;
 let session = 0;
@@ -242,7 +262,7 @@ function play(game: GameInfo, sub: Sub) {
         el(
           'div',
           { class: 'finish' },
-          sticker ? el('div', { class: 'new-sticker' }, sticker.emoji) : el('div', { class: 'big-emoji' }, '🏆'),
+          sticker ? el('img', { class: 'new-sticker', src: `${import.meta.env.BASE_URL}img/${sticker.img}`, alt: 'sticker' }) : el('div', { class: 'big-emoji' }, '🏆'),
           el('div', { class: 'finish-buttons' },
             el('button', { class: 'tile again', 'aria-label': 'Nog een keer', onclick: () => play(game, sub) }, '🔁'),
             el('button', { class: 'tile again', 'aria-label': 'Terug', onclick: back }, '⬅️'),
@@ -307,13 +327,13 @@ function progressPage() {
             ),
           ]
         : []),
-      el('h2', {}, 'Stickers'),
+      el('h2', {}, `Stickers (${stickers.filter((s) => progress.stars >= s.stars).length} / ${stickers.length})`),
       el(
         'div',
         { class: 'sticker-book' },
         ...stickers.map((s) =>
           progress.stars >= s.stars
-            ? el('span', { class: 'sticker' }, s.emoji)
+            ? el('img', { class: 'sticker', src: `${import.meta.env.BASE_URL}img/${s.img}`, alt: 'sticker' })
             : el('span', { class: 'sticker locked' }, el('span', {}, '🔒'), el('small', {}, `${s.stars}⭐`)),
         ),
       ),

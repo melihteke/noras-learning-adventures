@@ -8,14 +8,15 @@ Themes follow the Dutch school year: School & Beroepen, Spot aan (Kinderboekenwe
 | World | Game | What the child does |
 | --- | --- | --- |
 | Woorden (picture cards) | Luister en kies | Hears "Waar is de egel?" and taps the right picture |
-| | Memory | Turns over cards (each one says its word) and finds pairs |
+| | Memory | Turns over cards (each one says its word) and finds pairs; grid 2×4, 3×4, 4×4, 3×8 or 4×8 |
 | Letters (ABC blocks) | Het ABC | Taps a letter, hears "k van kat", explores 2–9 example words per letter |
 | | Beginklank | "Welk plaatje begint met de k?": picks the picture with that first sound |
 | | Letters zoeken | "Waar is de letter k?": taps the right letter |
 | Tellen (abacus) | Tel mee | Taps objects to count out loud, then picks the number (1–5, up to 10) |
 | | Honderdveld | 1–100 chart: tap to hear a number, or count along in 1s, 5s or 10s |
+| | Getallen bouwen | Hears 13–99 ("zeventien") and picks it; learns …tien → 1, …twintig → 2 (units are spoken first) |
 | | Wat komt erna? | `10, 20, 30, ?`: next number up to 10 / 20 / 100, in 5s, in 10s |
-| Rekenen (+ − =) | Plussommen | Two groups of pictures, `2 + 3 = ?` (up to 5 / up to 10) |
+| Rekenen (+ − =) | Plussommen | Two groups of pictures, `2 + 3 = ?` (up to 5 / up to 10); view: pictures + numbers, pictures only or numbers only |
 | | Minsommen | Pictures float away, `5 − 2 = ?` (up to 5 / up to 10) |
 | | Vergelijken | Biggest/smallest, most/fewest, first/last in the row |
 | Tijd (calendar) | De week | 7 colour-coded day cards (ma–zo): 5 school days 🎒 + weekend 🏠; sing-along |
@@ -24,7 +25,13 @@ Themes follow the Dutch school year: School & Beroepen, Spot aan (Kinderboekenwe
 | | De seizoenen | Four season trees; tap to see what belongs to each season |
 | | Welk seizoen? | "Bij welk seizoen hoort de sneeuwpop?": links a picture to its season |
 | | Het jaar | 12 months coloured by season, one fact each (listening only, no quiz) |
-| Puzzelen (puzzle) | Patronen | Continues colour/shape patterns (AB, AAB/ABB, ABC) and hears the colour or shape name |
+| Puzzelen (puzzle) | Patronen | Continues patterns (AB, AAB/ABB, AABB/ABBA, ABC, pictures) or fills a gap in the middle |
+| | Zoek hetzelfde | Finds the identical row among 4–12 look-alikes |
+| | Puzzelstukje | Picks the missing piece of a picture (2×2 / 3×3) |
+| | Wat is weg? | Remembers 3–5 pictures, then finds the one that disappeared |
+| | Welke schaduw? | Matches pictures and silhouettes |
+| | Draaien | What a picture looks like turned upside down / a quarter turn |
+| | Doolhof | Drags the unicorn through a maze (4×4, 6×6, 8×8) |
 | | Wat hoort bij elkaar? | "Wat hoort bij de regen?": picks the matching picture (Thuis, Beroepen, Herfst, Sinterklaas) |
 | | Wat komt eerst? | Puts 3 pictures in order (egg → chick → chicken), then hears the "eerst… dan… en dan…" story |
 
@@ -34,7 +41,7 @@ Easily confused sounds (c/k/s, f/v, s/z) and look-alike letters (b/d/p, n/u, m/w
 
 ## Progress and rewards
 
-- 💖 hearts for correct answers, ⭐ stars for finished games. Stars unlock stickers (🦄 🌈 💖 🧚 …).
+- 💖 hearts for correct answers, ⭐ stars for finished games. Stars unlock 32 original illustrated stickers (unicorns, ice princesses, castle…): one per star for the first 10, then one every 2 stars.
 - A rainbow progress bar with a unicorn shows how far a game has got.
 - **▶️ Continue** on the home screen resumes the last game and level.
 - **🌈 Progress page** (for parents, in English): suggested next game, per game/level times finished,
@@ -69,6 +76,19 @@ Voice: `nl-NL-FennaNeural` at -10% speed (override with `AZURE_SPEECH_VOICE`). S
 (F0 free tier, 500K characters/month) in resource group `rg-nora-learning`.
 If an MP3 is missing, the app falls back to the browser's Dutch voice.
 
+## Illustrations
+
+Pictures for pairs, sequences and stickers were generated as sprite sheets (kept locally in `art/sheets/`, not in git)
+and cut into transparent WebPs in `public/img/{pics,seq,stickers}/` with `python art/slice.py`. Theme words that have
+a matching `pics/<id>.webp` use it automatically (see [pics.ts](src/content/pics.ts)).
+
+## iPad / iPhone audio
+
+iOS only plays audio started by a tap. The app uses one shared `<audio>` element that is unlocked on the first tap
+([audio.ts](src/audio.ts)); a line blocked by iOS is replayed on the next tap. The service worker
+([sw.js](public/sw.js)) does not touch `.mp3` requests, because Safari loads media with Range requests that break when
+served from a service worker cache.
+
 ## Adding words, letters or themes
 
 Edit [themes.ts](src/content/themes.ts) (`plural` makes a word usable in Tel mee) or
@@ -83,6 +103,7 @@ Edit [themes.ts](src/content/themes.ts) (`plural` makes a word usable in Tel mee
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 0.5.0 | 2026-11-30 | Melih Teke | Fix iPad audio (shared unlocked audio element, service worker no longer caches MP3s); illustrated pairs, sequences and 32 stickers; Getallen bouwen; Zoek hetzelfde, Puzzelstukje, Wat is weg?, Schaduw, Draaien, Doolhof; more pattern levels; memory grid sizes; math view option; more rounds per game |
 | 0.4.0 | 2026-11-25 | Melih Teke | Tijd world (week, school or home, next day, seasons, which season, months); Wat komt eerst? sequencing; Vergelijken (big/small, more/fewer, first/last); Winter and Gevoelens themes |
 | 0.3.0 | 2026-11-25 | Melih Teke | Tellen world (hundred chart, counting in 1s/5s/10s to 100, next number); Puzzelen world (patterns, what goes together); SVG icons with captions instead of emoji |
 | 0.2.0 | 2026-11-25 | Melih Teke | Home illustration (Nora + unicorn); Letters world (ABC, Beginklank, Letters zoeken); Plus/Min sums up to 10; progress page, continue button, hearts, stickers; unicorn/rainbow design |
