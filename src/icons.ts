@@ -233,11 +233,6 @@ export const newIcons = {
       `<path d="M60 22a26 26 0 0 1 24 26" stroke="#9775fa" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M78 44l6 8 6-8" fill="#9775fa"/>` +
       `<path d="M58 62h28v12H70v12H58z" fill="#3d9bf0" opacity=".55"/>`,
   ),
-  doolhof: svg(
-    `<rect x="8" y="8" width="84" height="84" rx="8" fill="#fff" stroke="#9775fa" stroke-width="5"/>` +
-      `<path d="M8 30h50M30 30v22M80 8v40M52 52h28M52 52v22M8 74h22M74 74v18" stroke="#9775fa" stroke-width="5" stroke-linecap="round"/>` +
-      `<text x="19" y="25" font-size="14">🦄</text><text x="84" y="88" font-size="13">⭐</text>`,
-  ),
 };
 export const allIcons = { ...icons, ...timeIcons, ...newIcons };
 export type IconId = keyof typeof allIcons;

@@ -6,7 +6,7 @@ import type { Game } from './types.ts';
 const ROUNDS = 8;
 
 export const getalLevels = [
-  { id: 'tien', min: 13, max: 19, tile: '13 … 19', caption: '…tien', label: 'Numbers 13–19 (…tien = 1)' },
+  { id: 'tien', min: 11, max: 19, tile: '11 … 19', caption: '…tien', label: 'Numbers 11–19 (elf, twaalf, …tien = 1)' },
   { id: 'twintig', min: 21, max: 29, tile: '21 … 29', caption: '…twintig', label: 'Numbers 21–29 (…twintig = 2)' },
   { id: 'tot100', min: 21, max: 99, tile: '21 … 99', caption: 'tot 100', label: 'Numbers 21–99' },
 ] as const;
@@ -15,6 +15,8 @@ export const getalLevels = [
 function splitWord(n: number): [string, string, string] {
   const t = Math.floor(n / 10);
   const word = numberWord(n);
+  // elf and twaalf don't follow the rule: show them whole.
+  if (n < 13) return [word, '', ''];
   const ending = t === 1 ? 'tien' : numberWord(t * 10);
   const head = word.slice(0, word.length - ending.length);
   if (t === 1) return [head, '', ending];
@@ -22,7 +24,7 @@ function splitWord(n: number): [string, string, string] {
   return [head.slice(0, -joiner.length), joiner, ending];
 }
 
-/** Hear a number between 13 and 99 and pick it; the explanation links "…tien / …twintig" to the first digit. */
+/** Hear a number between 11 and 99 and pick it; the explanation links "…tien / …twintig" to the first digit. */
 export const getalGame: Game = ({ stage, subId, alive, answer, finish }) => {
   const level = getalLevels.find((l) => l.id === subId)!;
   const pool = shuffle(Array.from({ length: level.max - level.min + 1 }, (_, i) => level.min + i).filter((n) => n % 10 !== 0));
@@ -42,7 +44,8 @@ export const getalGame: Game = ({ stage, subId, alive, answer, finish }) => {
     const u = n % 10;
     const swapped = u * 10 + t;
     const near = [n + 1, n - 1, n + 10, n - 10].filter((x) => x >= 11 && x <= 99 && x % 10 !== 0 && x !== n && x !== swapped);
-    const options = shuffle([n, swapped, shuffle(near)[0]]);
+    // 11 has no distinct swapped number; use two near numbers instead.
+    const options = shuffle(swapped === n ? [n, ...shuffle(near).slice(0, 2)] : [n, swapped, shuffle(near)[0]]);
 
     const [first, joiner, last] = splitWord(n);
     const word = el(
@@ -50,7 +53,7 @@ export const getalGame: Game = ({ stage, subId, alive, answer, finish }) => {
       { class: 'num-word', 'aria-label': 'Nog een keer', onclick: () => say(keys.number(n)) },
       el('span', { class: 'part-unit' }, first),
       ...(joiner ? [el('span', { class: 'part-join' }, joiner)] : []),
-      el('span', { class: 'part-ten' }, last),
+      ...(last ? [el('span', { class: 'part-ten' }, last)] : []),
     );
     const digits = el('div', { class: 'num-digits' }, el('span', { class: 'digit ten' }, '?'), el('span', { class: 'digit unit' }, '?'));
 

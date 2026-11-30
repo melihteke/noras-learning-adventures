@@ -18,8 +18,10 @@ const VIEW_KEY = 'nora.mathView';
 export const mathLevels = [
   { id: 'plus5', op: 'plus', max: 5, label: 'Addition up to 5' },
   { id: 'plus10', op: 'plus', max: 10, label: 'Addition up to 10' },
+  { id: 'plus20', op: 'plus', max: 20, label: 'Addition up to 20 (past 10)' },
   { id: 'min5', op: 'min', max: 5, label: 'Subtraction up to 5' },
   { id: 'min10', op: 'min', max: 10, label: 'Subtraction up to 10' },
+  { id: 'min20', op: 'min', max: 20, label: 'Subtraction up to 20 (from above 10)' },
 ] as const;
 
 /** Random sums for one session; no repeats when possible. */
@@ -27,7 +29,8 @@ function makeSums(op: 'plus' | 'min', max: number): [number, number][] {
   const all: [number, number][] = [];
   if (op === 'plus') for (let a = 1; a < max; a++) for (let b = 1; a + b <= max; b++) all.push([a, b]);
   else for (let a = 2; a <= max; a++) for (let b = 1; b < a; b++) all.push([a, b]);
-  const picked = shuffle(all);
+  // Up-to-20 levels practise only sums that go past 10 (or start above 10).
+  const picked = shuffle(max > 10 ? all.filter(([a, b]) => (op === 'plus' ? a + b > 10 : a > 10)) : all);
   return Array.from({ length: ROUNDS }, (_, i) => picked[i % picked.length]);
 }
 

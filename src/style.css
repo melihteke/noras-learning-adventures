@@ -626,16 +626,10 @@ img.pic { width: 1.2em; height: 1.2em; }
 .turn-src .turn-arrow { position: absolute; right: -14px; top: -14px; font-size: 44px; background: #fff; border-radius: 50%; width: 60px; height: 60px; display: grid; place-items: center; box-shadow: 0 3px 0 var(--shadow); }
 .quiz-card .pic { transition: transform 0.3s; }
 
-/* Doolhof */
-.maze { display: grid; width: min(92vw, calc(100vh - 210px), 640px); aspect-ratio: 1; background: #fff; border: 6px solid var(--accent-dark); border-radius: 16px; touch-action: none; }
-.maze-cell { position: relative; display: grid; place-items: center; border: 0 solid var(--accent-dark); border-width: 3px; font-size: min(7vw, 52px); }
-.maze-cell.trail { background: #f3e8ff; }
-.maze-uni, .maze-goal { line-height: 1; pointer-events: none; }
-.maze-goal { animation: pulse 1.4s infinite; }
-
 /* Stickers */
 img.sticker { width: 96px; height: 96px; object-fit: contain; padding: 4px; background: #fff; border-radius: 22px; box-shadow: 0 4px 0 var(--shadow); }
 .sticker.locked { width: 96px; height: 96px; }
 .sticker-book { gap: 12px; }
 img.new-sticker { width: min(50vmin, 320px); height: auto; animation: spinIn 1s ease-out; filter: drop-shadow(0 0 24px #ffd43b); }
 .num-word span + span { margin-left: 6px; }
+.count-field.many-items .count-item { font-size: min(7vw, 44px); }

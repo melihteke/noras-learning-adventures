@@ -43,7 +43,7 @@ export const keys = {
   numEx: (n: number) => `nx-${n}`,
 };
 
-export const MATH_MAX = 10;
+export const MATH_MAX = 20;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 const units = ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien',
@@ -131,6 +131,8 @@ export function allLines(): { key: string; text: string }[] {
     add(keys.seqStory(q.id), q.story);
     q.steps.forEach((st, i) => add(keys.seqStep(q.id, i), st.nl));
   }
+  add(keys.numEx(11), 'Elf is een bijzonder getal. Je schrijft een één, en nog een één.');
+  add(keys.numEx(12), 'Twaalf is een bijzonder getal. Je schrijft eerst een één, en dan een twee.');
   for (let n = 13; n <= 99; n++) {
     if (n % 10 === 0) continue;
     const t = Math.floor(n / 10);

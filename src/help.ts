@@ -47,7 +47,7 @@ export const help = {
     html: `<p>The app asks <em>"Hoeveel kastanjes zie je?"</em> ("How many chestnuts do you see?").</p>
       <ol><li>Nora taps each picture; the app counts out loud (<em>één, twee, drie…</em>).</li>
       <li>Then she taps the right number.</li></ol>
-      <p>Starts with up to 5 items and goes up to 10 as she gets better.</p>`,
+      <p>Starts with up to 5 items and goes up to 10 as she gets better. The <b>11 – 20</b> button at the top counts 11 to 20 instead (not the default; the choice is remembered).</p>`,
   },
   abc: {
     title: 'Het ABC (Alphabet book)',
@@ -79,7 +79,7 @@ export const help = {
       <em>"Hoeveel is twee plus drie?"</em> ("How much is two plus three?").</p>
       <ul>
         <li>She can tap every picture to count them all; the app counts out loud.</li>
-        <li>Then she taps the answer. 🖐️ = up to 5, 🖐️🖐️ = up to 10.</li>
+        <li>Then she taps the answer. Levels: up to 5, up to 10, and (when she's ready) up to 20, with sums that go past 10.</li>
         <li>Buttons at the top choose what is shown: <b>🍎 &amp; 1+2</b> pictures and the written sum, <b>🍎</b> only
           pictures, <b>1+2</b> only the written sum (no pictures to count). Remembered on this device.</li>
         <li>Tip: use real objects or fingers too.</li>
@@ -91,7 +91,7 @@ export const help = {
       <em>"Hoeveel is vijf min twee?"</em> ("How much is five minus two?").</p>
       <ul>
         <li>She counts the pictures that are left (the faded ones are gone) and taps the answer.</li>
-        <li>🖐️ = up to 5, 🖐️🖐️ = up to 10.</li>
+        <li>Levels: up to 5, up to 10, and up to 20 (starting above 10, e.g. 13 − 5).</li>
         <li>Same view buttons as Plussommen: pictures + numbers, only pictures, only numbers.</li>
       </ul>`,
   },
@@ -206,7 +206,7 @@ export const help = {
           en dan een zeven."</em></li>
         <li>The rule: …tien → starts with <b>1</b>, …twintig → <b>2</b>, …dertig → <b>3</b>, …veertig → <b>4</b>,
           …vijftig → <b>5</b>, …zestig → <b>6</b>, …zeventig → <b>7</b>, …tachtig → <b>8</b>, …negentig → <b>9</b>.</li>
-        <li>11 (elf) and 12 (twaalf) are irregular and not in this game.</li>
+        <li>11 (<em>elf</em>) and 12 (<em>twaalf</em>) don't follow the rule; they are in the first level with their own explanation.</li>
       </ul>`,
   },
   zoekpatroon: {
@@ -239,12 +239,6 @@ export const help = {
         <li><b>kwartslag</b> (quarter turn to the right ↻): wrong options are turned the other way, upside down or mirrored.</li>
       </ul>
       <p>After a correct answer the picture slowly turns, so she can see it. Tip: turn a real toy or book together.</p>`,
-  },
-  doolhof: {
-    title: 'Doolhof (Maze)',
-    html: `<p>Drag the unicorn 🦄 with a finger through the maze to the star ⭐ (top-left to bottom-right).
-      Tapping the square next to the unicorn also works. It can't walk through walls. Three mazes per game;
-      sizes 4×4, 6×6 and 8×8.</p>`,
   },
   progress: {
     title: 'Progress',

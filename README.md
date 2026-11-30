@@ -12,12 +12,12 @@ Themes follow the Dutch school year: School & Beroepen, Spot aan (Kinderboekenwe
 | Letters (ABC blocks) | Het ABC | Taps a letter, hears "k van kat", explores 2–9 example words per letter |
 | | Beginklank | "Welk plaatje begint met de k?": picks the picture with that first sound |
 | | Letters zoeken | "Waar is de letter k?": taps the right letter |
-| Tellen (abacus) | Tel mee | Taps objects to count out loud, then picks the number (1–5, up to 10) |
+| Tellen (abacus) | Tel mee | Taps objects to count out loud, then picks the number (1–5, up to 10; optional 11–20) |
 | | Honderdveld | 1–100 chart: tap to hear a number, or count along in 1s, 5s or 10s |
-| | Getallen bouwen | Hears 13–99 ("zeventien") and picks it; learns …tien → 1, …twintig → 2 (units are spoken first) |
+| | Getallen bouwen | Hears 11–99 ("zeventien"; elf and twaalf explained separately) and picks it; learns …tien → 1, …twintig → 2 (units are spoken first) |
 | | Wat komt erna? | `10, 20, 30, ?`: next number up to 10 / 20 / 100, in 5s, in 10s |
-| Rekenen (+ − =) | Plussommen | Two groups of pictures, `2 + 3 = ?` (up to 5 / up to 10); view: pictures + numbers, pictures only or numbers only |
-| | Minsommen | Pictures float away, `5 − 2 = ?` (up to 5 / up to 10) |
+| Rekenen (+ − =) | Plussommen | Two groups of pictures, `2 + 3 = ?` (up to 5 / 10 / optional 20); view: pictures + numbers, pictures only or numbers only |
+| | Minsommen | Pictures float away, `5 − 2 = ?` (up to 5 / 10 / optional 20) |
 | | Vergelijken | Biggest/smallest, most/fewest, first/last in the row |
 | Tijd (calendar) | De week | 7 colour-coded day cards (ma–zo): 5 school days 🎒 + weekend 🏠; sing-along |
 | | School of thuis? | Hears a day, taps 🏫 school or 🏠 home |
@@ -31,7 +31,6 @@ Themes follow the Dutch school year: School & Beroepen, Spot aan (Kinderboekenwe
 | | Wat is weg? | Remembers 3–5 pictures, then finds the one that disappeared |
 | | Welke schaduw? | Matches pictures and silhouettes |
 | | Draaien | What a picture looks like turned upside down / a quarter turn |
-| | Doolhof | Drags the unicorn through a maze (4×4, 6×6, 8×8) |
 | | Wat hoort bij elkaar? | "Wat hoort bij de regen?": picks the matching picture (Thuis, Beroepen, Herfst, Sinterklaas) |
 | | Wat komt eerst? | Puts 3 pictures in order (egg → chick → chicken), then hears the "eerst… dan… en dan…" story |
 
@@ -103,7 +102,8 @@ Edit [themes.ts](src/content/themes.ts) (`plural` makes a word usable in Tel mee
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
-| 0.5.0 | 2026-11-30 | Melih Teke | Fix iPad audio (shared unlocked audio element, service worker no longer caches MP3s); illustrated pairs, sequences and 32 stickers; Getallen bouwen; Zoek hetzelfde, Puzzelstukje, Wat is weg?, Schaduw, Draaien, Doolhof; more pattern levels; memory grid sizes; math view option; more rounds per game |
+| 0.6.0 | 2026-11-30 | Melih Teke | Getallen bouwen includes 11 and 12; optional counting 11–20 and sums up to 20 (not suggested by default); maze removed |
+| 0.5.0 | 2026-11-30 | Melih Teke | Fix iPad audio (shared unlocked audio element, service worker no longer caches MP3s); illustrated pairs, sequences and 32 stickers; Getallen bouwen; Zoek hetzelfde, Puzzelstukje, Wat is weg?, Schaduw, Draaien, Doolhof (removed in 0.6); more pattern levels; memory grid sizes; math view option; more rounds per game |
 | 0.4.0 | 2026-11-25 | Melih Teke | Tijd world (week, school or home, next day, seasons, which season, months); Wat komt eerst? sequencing; Vergelijken (big/small, more/fewer, first/last); Winter and Gevoelens themes |
 | 0.3.0 | 2026-11-25 | Melih Teke | Tellen world (hundred chart, counting in 1s/5s/10s to 100, next number); Puzzelen world (patterns, what goes together); SVG icons with captions instead of emoji |
 | 0.2.0 | 2026-11-25 | Melih Teke | Home illustration (Nora + unicorn); Letters world (ABC, Beginklank, Letters zoeken); Plus/Min sums up to 10; progress page, continue button, hearts, stickers; unicorn/rainbow design |

@@ -249,8 +249,6 @@ export const phrases = {
   gameDraaien: 'Draaien',
   draaiHalf: 'Hoe ziet het eruit als we het op zijn kop zetten?',
   draaiKwart: 'Hoe ziet het eruit als we het een kwartslag draaien?',
-  gameDoolhof: 'Het doolhof',
-  doolhofIntro: 'Help de eenhoorn naar de ster! Veeg met je vinger door het doolhof.',
 } as const;
 
 export type PhraseId = keyof typeof phrases;

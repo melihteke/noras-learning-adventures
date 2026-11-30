@@ -25,7 +25,6 @@ import { vergelijkGame, compareLevels } from './games/vergelijk.ts';
 import { getalGame, getalLevels } from './games/getal.ts';
 import { zoekPatroonGame, zoekLevels } from './games/zoekpatroon.ts';
 import { stukjeGame, stukjeLevels, wegGame, wegLevels, schaduwGame, draaiGame, draaiLevels } from './games/denken.ts';
-import { doolhofGame, doolhofLevels } from './games/doolhof.ts';
 import type { Game, Sub } from './games/types.ts';
 
 type WorldId = 'woorden' | 'letters' | 'tellen' | 'rekenen' | 'tijd' | 'puzzelen';
@@ -70,7 +69,7 @@ const letterSubs: Sub[] = letterGroups.map((g) => ({ id: g.id, label: `Letters $
 const mathSubs = (op: 'plus' | 'min'): Sub[] =>
   mathLevels
     .filter((l) => l.op === op)
-    .map((l) => ({ id: l.id, label: l.label, caption: `tot ${l.max}`, tile: textTile(op === 'plus' ? '1 + 2' : '3 − 1') }));
+    .map((l) => ({ id: l.id, label: l.label, caption: `tot ${l.max}`, tile: textTile(l.max > 10 ? (op === 'plus' ? '8 + 5' : '13 − 5') : op === 'plus' ? '1 + 2' : '3 − 1') }));
 const ernaSubs: Sub[] = ernaLevels.map((l) => ({ id: l.id, label: l.label, caption: l.step === 1 ? `tot ${l.max}` : `per ${l.step}`, tile: textTile(l.tile) }));
 const patternSubs: Sub[] = patternLevels.map((l) => ({
   id: l.id,
@@ -88,7 +87,6 @@ const zoekSubs = levelSubs(zoekLevels, (l) => textTile(l.caption)());
 const stukjeSubs = levelSubs(stukjeLevels, (l) => textTile(l.id === 'vier' ? '▦' : '▩')());
 const wegSubs = levelSubs(wegLevels, (l) => textTile('🖼️'.repeat((l as (typeof wegLevels)[number]).n))());
 const draaiSubs = levelSubs(draaiLevels, (l) => emojiTile(l.id === 'kop' ? '🙃' : '↪️')());
-const doolhofSubs = levelSubs(doolhofLevels, (l) => textTile(`${(l as (typeof doolhofLevels)[number]).size}×${(l as (typeof doolhofLevels)[number]).size}`)());
 const single = (label: string): Sub[] => [{ id: 'all', label, tile: () => el('span') }];
 
 const games: GameInfo[] = [
@@ -118,7 +116,6 @@ const games: GameInfo[] = [
   { id: 'weg', world: 'puzzelen', icon: 'weg', nl: 'Wat is weg?', nameKey: 'p-gameWeg', label: 'What is gone?', helpId: 'weg', play: wegGame, subs: wegSubs },
   { id: 'schaduw', world: 'puzzelen', icon: 'schaduw', nl: 'Welke schaduw?', nameKey: 'p-gameSchaduw', label: 'Shadows', helpId: 'schaduw', play: schaduwGame, subs: single('Shadows') },
   { id: 'draaien', world: 'puzzelen', icon: 'draaien', nl: 'Draaien', nameKey: 'p-gameDraaien', label: 'Rotate', helpId: 'draaien', play: draaiGame, subs: draaiSubs },
-  { id: 'doolhof', world: 'puzzelen', icon: 'doolhof', nl: 'Doolhof', nameKey: 'p-gameDoolhof', label: 'Maze', helpId: 'doolhof', play: doolhofGame, subs: doolhofSubs },
 ];
 const app = document.getElementById('app')!;
 let session = 0;
@@ -285,7 +282,7 @@ function formatDate(ms: number): string {
 function suggestion(): { game: GameInfo; sub: Sub } | undefined {
   for (const g of games) {
     if (g.id === 'abc') continue;
-    for (const s of g.subs) if (!(progress.stat(g.id, s.id)?.done)) return { game: g, sub: s };
+    for (const s of g.subs) if (!s.id.endsWith('20') && !(progress.stat(g.id, s.id)?.done)) return { game: g, sub: s };
   }
   return undefined;
 }
