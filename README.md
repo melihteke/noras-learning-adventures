@@ -40,7 +40,7 @@ Easily confused sounds (c/k/s, f/v, s/z) and look-alike letters (b/d/p, n/u, m/w
 
 ## Progress and rewards
 
-- 💖 hearts for correct answers, ⭐ stars for finished games. Stars unlock 32 original illustrated stickers (unicorns, ice princesses, castle…): one per star for the first 10, then one every 2 stars.
+- 💖 hearts for correct answers, ⭐ a star only for a game finished without any wrong answer (one mistake = no star for that set, so random tapping doesn't earn stars). Stars unlock 32 original illustrated stickers (unicorns, ice princesses, castle…): one per star for the first 10, then one every 2 stars.
 - A rainbow progress bar with a unicorn shows how far a game has got.
 - **▶️ Continue** on the home screen resumes the last game and level.
 - **🌈 Progress page** (for parents, in English): suggested next game, per game/level times finished,
@@ -102,6 +102,7 @@ Edit [themes.ts](src/content/themes.ts) (`plural` makes a word usable in Tel mee
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 0.7.0 | 2026-11-30 | Melih Teke | Stars (and stickers) only for a set finished without mistakes; grey star + replay hint otherwise; progress page shows finishes with mistakes |
 | 0.6.0 | 2026-11-30 | Melih Teke | Getallen bouwen includes 11 and 12; optional counting 11–20 and sums up to 20 (not suggested by default); maze removed |
 | 0.5.0 | 2026-11-30 | Melih Teke | Fix iPad audio (shared unlocked audio element, service worker no longer caches MP3s); illustrated pairs, sequences and 32 stickers; Getallen bouwen; Zoek hetzelfde, Puzzelstukje, Wat is weg?, Schaduw, Draaien, Doolhof (removed in 0.6); more pattern levels; memory grid sizes; math view option; more rounds per game |
 | 0.4.0 | 2026-11-25 | Melih Teke | Tijd world (week, school or home, next day, seasons, which season, months); Wat komt eerst? sequencing; Vergelijken (big/small, more/fewer, first/last); Winter and Gevoelens themes |

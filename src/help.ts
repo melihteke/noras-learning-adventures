@@ -13,7 +13,7 @@ export const help = {
         <li><b>Puzzelen</b> (puzzle piece): patterns, "what goes together", "what comes first".</li>
         <li><b>Voortgang</b> (trophy): progress page (what she has done, accuracy, letters learned, stickers).</li>
         <li><b>▶️ rainbow button</b>: continues the last game she played.</li>
-        <li>💖 = correct answers, ⭐ = finished games. Stars unlock stickers.</li>
+        <li>💖 = correct answers. ⭐ = a game finished <b>without any wrong answer</b>; one mistake means no star for that round, so random tapping doesn't pay off. Stars unlock stickers.</li>
         <li>🔊 repeats the instruction. Short sessions (5–10 min) work best; sit with her and repeat words together.</li>
       </ul>`,
   },
@@ -24,7 +24,7 @@ export const help = {
   pick: {
     title: 'Choose a theme or level',
     html: `<p>Pick the theme the class is working on, a letter group or a maths level.
-      The small stars under a tile show how many times she finished it (up to 3).
+      The small stars on a tile show how many times she finished it without a mistake (up to 3).
       Not sure what's next? The 🌈 progress page shows a suggestion.</p>`,
   },
   luister: {
@@ -248,7 +248,8 @@ export const help = {
         <li><b>Table</b>: times finished, first-try accuracy and when she last played it.</li>
         <li><b>Letters</b>: grey = not opened, yellow = explored, purple = practising, green = learned
           (5+ correct, 80%+ accuracy).</li>
-        <li><b>Stickers</b>: 32 original stickers. One for each of the first 10 finished games, then one every 2.</li>
+        <li><b>Finished</b>: ⭐ = finished without mistakes; "+N with mistakes" = finished but no star.</li>
+        <li><b>Stickers</b>: 32 original stickers. One for each of the first 10 stars, then one every 2 stars.</li>
       </ul>
       <p>Progress is stored on this device/browser only.</p>`,
   },

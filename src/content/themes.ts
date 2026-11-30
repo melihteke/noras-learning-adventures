@@ -175,6 +175,7 @@ export const phrases = {
   goed4: 'Ja, dat klopt!',
   opnieuw: 'Probeer het nog eens.',
   klaar: 'Hoera! Je hebt het helemaal gedaan!',
+  bijna: 'Goed geprobeerd! Speel nog een keer zonder foutjes, dan krijg je een ster.',
   luisterIntro: 'Luister goed en tik op het goede plaatje.',
   memoryIntro: 'Zoek twee dezelfde plaatjes.',
   telIntro: 'Tik op de plaatjes en tel mee.',

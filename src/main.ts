@@ -2,7 +2,7 @@ import './style.css';
 import { themes } from './content/themes.ts';
 import { alphabet, letterGroups } from './content/alphabet.ts';
 import { initAudio, say, sayAll, stopSpeaking } from './audio.ts';
-import { progress, letterLevel, stickers } from './progress.ts';
+import { progress, letterLevel, stickers, starsOf } from './progress.ts';
 import { el, showHelp, celebrate } from './ui.ts';
 import { help, type HelpId } from './help.ts';
 import { luisterGame } from './games/luister.ts';
@@ -26,6 +26,7 @@ import { getalGame, getalLevels } from './games/getal.ts';
 import { zoekPatroonGame, zoekLevels } from './games/zoekpatroon.ts';
 import { stukjeGame, stukjeLevels, wegGame, wegLevels, schaduwGame, draaiGame, draaiLevels } from './games/denken.ts';
 import type { Game, Sub } from './games/types.ts';
+import type { Stat } from './progress.ts';
 
 type WorldId = 'woorden' | 'letters' | 'tellen' | 'rekenen' | 'tijd' | 'puzzelen';
 
@@ -147,7 +148,7 @@ function shell(helpId: HelpId, onSpeaker: () => void, back: (() => void) | null,
 }
 
 function stars(gameId: string, subId: string) {
-  const done = progress.stat(gameId, subId)?.done ?? 0;
+  const done = starsOf(progress.stat(gameId, subId));
   return el('span', { class: 'tile-stars' }, done ? '⭐'.repeat(Math.min(done, 3)) : '');
 }
 
@@ -241,25 +242,35 @@ function play(game: GameInfo, sub: Sub) {
   const mine = session;
   const alive = () => session === mine;
   progress.start(game.id, sub.id);
+  let mistakes = 0;
   handle = game.play({
     stage,
     subId: sub.id,
     alive,
     answer: (ok, letter) => {
+      if (!ok) mistakes++;
       progress.answer(game.id, sub.id, ok, letter);
       if (counters) counters.textContent = counterText();
     },
     finish: () => {
       if (!alive()) return;
-      const sticker = progress.finish(game.id, sub.id);
+      const { star, sticker } = progress.finish(game.id, sub.id, mistakes === 0);
       if (counters) counters.textContent = counterText();
-      celebrate();
-      sayAll('p-klaar', ...(sticker ? ['p-sticker'] : []));
+      if (star) {
+        celebrate();
+        sayAll('p-klaar', ...(sticker ? ['p-sticker'] : []));
+      } else {
+        sayAll('p-bijna');
+      }
       stage.replaceChildren(
         el(
           'div',
           { class: 'finish' },
-          sticker ? el('img', { class: 'new-sticker', src: `${import.meta.env.BASE_URL}img/${sticker.img}`, alt: 'sticker' }) : el('div', { class: 'big-emoji' }, '🏆'),
+          sticker
+            ? el('img', { class: 'new-sticker', src: `${import.meta.env.BASE_URL}img/${sticker.img}`, alt: 'sticker' })
+            : star
+              ? el('div', { class: 'big-emoji' }, '🏆')
+              : el('div', { class: 'no-star' }, el('span', { class: 'big-emoji' }, '⭐'), el('span', { class: 'no-star-hint' }, '🔁')),
           el('div', { class: 'finish-buttons' },
             el('button', { class: 'tile again', 'aria-label': 'Nog een keer', onclick: () => play(game, sub) }, '🔁'),
             el('button', { class: 'tile again', 'aria-label': 'Terug', onclick: back }, '⬅️'),
@@ -279,10 +290,19 @@ function formatDate(ms: number): string {
   return new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 }
 
+function finishedText(st?: Stat): string {
+  if (!st?.plays) return '—';
+  const stars = starsOf(st);
+  const starText = stars ? '⭐'.repeat(Math.min(stars, 3)) + (stars > 3 ? ` ×${stars}` : '') : '';
+  const tries = st.done - stars;
+  const triesText = tries > 0 ? ` (+${tries} with mistakes)` : '';
+  return st.done ? (starText || 'no star yet') + triesText : 'started';
+}
+
 function suggestion(): { game: GameInfo; sub: Sub } | undefined {
   for (const g of games) {
     if (g.id === 'abc') continue;
-    for (const s of g.subs) if (!s.id.endsWith('20') && !(progress.stat(g.id, s.id)?.done)) return { game: g, sub: s };
+    for (const s of g.subs) if (!s.id.endsWith('20') && !starsOf(progress.stat(g.id, s.id))) return { game: g, sub: s };
   }
   return undefined;
 }
@@ -299,7 +319,7 @@ function progressPage() {
         { class: st?.plays ? '' : 'not-started' },
         el('td', {}, g.label),
         el('td', {}, s.label),
-        el('td', {}, st?.done ? '⭐'.repeat(Math.min(st.done, 3)) + (st.done > 3 ? ` ×${st.done}` : '') : st?.plays ? 'started' : '—'),
+        el('td', {}, finishedText(st)),
         el('td', {}, acc),
         el('td', {}, formatDate(st?.last ?? 0)),
       );

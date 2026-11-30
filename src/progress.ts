@@ -2,10 +2,15 @@
 export interface Stat {
   plays: number;
   done: number;
+  /** Finished without any wrong answer (earned a star). Missing in data from before v0.7: equals `done`. */
+  perfect?: number;
   correct: number;
   wrong: number;
   last: number;
 }
+
+/** Stars earned in this game/level (perfect runs). */
+export const starsOf = (s?: Stat) => (s ? (s.perfect ?? s.done) : 0);
 export interface LetterStat {
   seen: number;
   correct: number;
@@ -76,11 +81,19 @@ export const progress = {
     save();
   },
   /** Returns the sticker unlocked by this star, if any. */
-  finish(game: string, sub: string): Sticker | undefined {
-    stat(game, sub).done++;
+  /** A star (and maybe a sticker) only when the whole set had no wrong answer. */
+  finish(game: string, sub: string, perfect: boolean): { star: boolean; sticker?: Sticker } {
+    const s = stat(game, sub);
+    s.perfect = starsOf(s);
+    s.done++;
+    if (!perfect) {
+      save();
+      return { star: false };
+    }
+    s.perfect++;
     data.stars++;
     save();
-    return stickers.find((s) => s.stars === data.stars);
+    return { star: true, sticker: stickers.find((st) => st.stars === data.stars) };
   },
   seeLetter(x: string) {
     letter(x).seen++;
