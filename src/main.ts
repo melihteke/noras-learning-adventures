@@ -25,10 +25,12 @@ import { vergelijkGame, compareLevels } from './games/vergelijk.ts';
 import { getalGame, getalLevels } from './games/getal.ts';
 import { zoekPatroonGame, zoekLevels } from './games/zoekpatroon.ts';
 import { stukjeGame, stukjeLevels, wegGame, wegLevels, schaduwGame, draaiGame, draaiLevels } from './games/denken.ts';
+import { pijlenGame, programTile } from './games/pijlen.ts';
+import { programLevels } from './content/programs.ts';
 import type { Game, Sub } from './games/types.ts';
 import type { Stat } from './progress.ts';
 
-type WorldId = 'woorden' | 'letters' | 'tellen' | 'rekenen' | 'tijd' | 'puzzelen';
+type WorldId = 'woorden' | 'letters' | 'tellen' | 'rekenen' | 'tijd' | 'puzzelen' | 'programmeren';
 
 const worlds: { id: WorldId; nl: string; nameKey: string; label: string }[] = [
   { id: 'woorden', nl: 'Woorden', nameKey: 'p-worldWoorden', label: 'Words' },
@@ -37,6 +39,7 @@ const worlds: { id: WorldId; nl: string; nameKey: string; label: string }[] = [
   { id: 'rekenen', nl: 'Rekenen', nameKey: 'p-worldRekenen', label: 'Sums' },
   { id: 'tijd', nl: 'Tijd', nameKey: 'p-worldTijd', label: 'Days & seasons' },
   { id: 'puzzelen', nl: 'Puzzelen', nameKey: 'p-worldPuzzelen', label: 'Puzzles' },
+  { id: 'programmeren', nl: 'Coderen', nameKey: 'p-worldProgrammeren', label: 'Coding' },
 ];
 
 interface GameInfo {
@@ -88,6 +91,7 @@ const zoekSubs = levelSubs(zoekLevels, (l) => textTile(l.caption)());
 const stukjeSubs = levelSubs(stukjeLevels, (l) => textTile(l.id === 'vier' ? '▦' : '▩')());
 const wegSubs = levelSubs(wegLevels, (l) => textTile('🖼️'.repeat((l as (typeof wegLevels)[number]).n))());
 const draaiSubs = levelSubs(draaiLevels, (l) => emojiTile(l.id === 'kop' ? '🙃' : '↪️')());
+const programSubs: Sub[] = programLevels.map((l) => ({ id: l.id, label: l.label, caption: l.caption, tile: () => programTile(l) }));
 const single = (label: string): Sub[] => [{ id: 'all', label, tile: () => el('span') }];
 
 const games: GameInfo[] = [
@@ -117,6 +121,7 @@ const games: GameInfo[] = [
   { id: 'weg', world: 'puzzelen', icon: 'weg', nl: 'Wat is weg?', nameKey: 'p-gameWeg', label: 'What is gone?', helpId: 'weg', play: wegGame, subs: wegSubs },
   { id: 'schaduw', world: 'puzzelen', icon: 'schaduw', nl: 'Welke schaduw?', nameKey: 'p-gameSchaduw', label: 'Shadows', helpId: 'schaduw', play: schaduwGame, subs: single('Shadows') },
   { id: 'draaien', world: 'puzzelen', icon: 'draaien', nl: 'Draaien', nameKey: 'p-gameDraaien', label: 'Rotate', helpId: 'draaien', play: draaiGame, subs: draaiSubs },
+  { id: 'pijlen', world: 'programmeren', icon: 'programmeren', nl: 'Volg de pijlen', nameKey: 'p-gamePijlen', label: 'Follow the arrows', helpId: 'pijlen', play: pijlenGame, subs: programSubs },
 ];
 const app = document.getElementById('app')!;
 let session = 0;
@@ -198,7 +203,11 @@ function home() {
   greet();
 }
 
+const gamesIn = (id: WorldId) => games.filter((g) => g.world === id);
+
 function world(id: WorldId) {
+  // A world with one game opens that game's levels directly.
+  if (gamesIn(id).length === 1) return pick(gamesIn(id)[0]);
   const w = worlds.find((x) => x.id === id)!;
   const prompt = () => sayAll(w.nameKey, 'p-kiesMaar');
   shell(
@@ -208,9 +217,7 @@ function world(id: WorldId) {
     el(
       'main',
       { class: `tiles world-bg-${id}` },
-      ...games
-        .filter((g) => g.world === id)
-        .map((g) => el('button', { class: `tile game-tile world-${id}`, 'aria-label': g.label, onclick: () => pick(g) }, ...tileContent(g.icon, g.nl, g.label))),
+      ...gamesIn(id).map((g) => el('button', { class: `tile game-tile world-${id}`, 'aria-label': g.label, onclick: () => pick(g) }, ...tileContent(g.icon, g.nl, g.label))),
     ),
   );
   prompt();
@@ -222,7 +229,7 @@ function pick(game: GameInfo) {
   shell(
     'pick',
     prompt,
-    () => world(game.world),
+    gamesIn(game.world).length === 1 ? home : () => world(game.world),
     el(
       'main',
       { class: 'tiles themes' },

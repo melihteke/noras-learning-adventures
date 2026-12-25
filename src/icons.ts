@@ -234,5 +234,19 @@ export const newIcons = {
       `<path d="M58 62h28v12H70v12H58z" fill="#3d9bf0" opacity=".55"/>`,
   ),
 };
-export const allIcons = { ...icons, ...timeIcons, ...newIcons };
+const step = (x: number, fill: string, turn: number) =>
+  `<rect x="${x}" y="8" width="26" height="26" rx="7" fill="${fill}"/><path transform="rotate(${turn} ${x + 13} 21)" d="M${x + 13} 28V15m-6 6 6-6 6 6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+/** Three arrows above a board: a caterpillar follows the dotted path to an apple. */
+export const codeIcons = {
+  programmeren: svg(
+    step(6, '#3d9bf0', 90) + step(37, '#37b24d', 180) + step(68, '#3d9bf0', 90) +
+      [0, 1, 2, 3, 4, 5].map((i) => `<rect x="${8 + (i % 3) * 28}" y="${40 + Math.floor(i / 3) * 28}" width="28" height="28" fill="${i % 2 ? '#c0eb75' : '#e9fac8'}"/>`).join('') +
+      `<path d="M30 54h20v28h12" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="1 8" stroke-linecap="round"/>` +
+      dot(13, 57, 5, '#69db7c') + dot(19, 54, 5.5, '#40c057') + dot(27, 53, 7.5, '#69db7c') + dot(25, 52, 1.3, '#4a3a5a') + dot(30, 52, 1.3, '#4a3a5a') +
+      `<path d="M24 46l-2-5M30 46l2-5" stroke="#2b8a3e" stroke-width="2" stroke-linecap="round"/>` +
+      apple(78, 84, 0.55),
+  ),
+};
+export const allIcons = { ...icons, ...timeIcons, ...newIcons, ...codeIcons };
 export type IconId = keyof typeof allIcons;

@@ -3,6 +3,7 @@ import { alphabet, type AbcWord } from './alphabet.ts';
 import { pairSets, allPairItems, type Pair, type PairItem } from './pairs.ts';
 import { colours, shapes } from './shapes.ts';
 import { days, seasons, months, sequences } from './time.ts';
+import { dirs, programLevels, type Dir } from './programs.ts';
 
 /**
  * Every spoken line maps to a stable key; audio lives at public/audio/<key>.mp3.
@@ -41,6 +42,8 @@ export const keys = {
   seqStory: (id: string) => `rs-${id}`,
   seqStep: (id: string, i: number) => `ri-${id}-${i}`,
   numEx: (n: number) => `nx-${n}`,
+  direction: (d: Dir) => `pr-${d}`,
+  programQ: (animal: string) => `pq-${animal}`,
 };
 
 export const MATH_MAX = 20;
@@ -131,6 +134,8 @@ export function allLines(): { key: string; text: string }[] {
     add(keys.seqStory(q.id), q.story);
     q.steps.forEach((st, i) => add(keys.seqStep(q.id, i), st.nl));
   }
+  for (const [d, { nl }] of Object.entries(dirs)) add(keys.direction(d as Dir), nl);
+  for (const { animal } of programLevels) add(keys.programQ(animal.id), `Waar gaat ${animal.nl} naartoe?`);
   add(keys.numEx(11), 'Elf is een bijzonder getal. Je schrijft een één, en nog een één.');
   add(keys.numEx(12), 'Twaalf is een bijzonder getal. Je schrijft eerst een één, en dan een twee.');
   for (let n = 13; n <= 99; n++) {

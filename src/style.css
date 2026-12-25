@@ -636,3 +636,33 @@ img.new-sticker { width: min(50vmin, 320px); height: auto; animation: spinIn 1s 
 .no-star { position: relative; display: grid; place-items: center; }
 .no-star .big-emoji { filter: grayscale(1) opacity(0.35); }
 .no-star-hint { position: absolute; font-size: 12vmin; }
+
+/* Volg de pijlen (coding) */
+.world-programmeren { background: linear-gradient(150deg, #f4fce3, #d8f5a2); }
+.prog { --board: min(94vw, 100dvh - 350px, var(--n) * 130px); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.prog-steps { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: 24px; background: #ffffffcc; max-width: min(94vw, 640px); }
+.prog-step { position: relative; width: clamp(40px, 7.5vmin, 60px); aspect-ratio: 1; padding: 0; border-radius: 16px; box-shadow: 0 4px 0 #0002; transition: transform 0.2s, opacity 0.2s; }
+.prog-step svg { width: 74%; height: 74%; display: block; margin: auto; }
+.prog-step small { position: absolute; top: -5px; left: -5px; min-width: 20px; padding: 0 4px; border-radius: 999px; background: #fff; font-size: 13px; font-weight: 800; line-height: 20px; box-shadow: 0 1px 3px #0003; }
+.prog-step.done { opacity: 0.35; }
+.prog-step.active { transform: scale(1.2); opacity: 1; box-shadow: 0 0 0 5px #ffd43b; z-index: 1; }
+.prog-board { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); width: max(var(--board), var(--n) * 44px); flex: none; aspect-ratio: 1; border-radius: 20px; box-shadow: 0 0 0 6px #fff, 0 12px 0 var(--shadow); }
+.prog-cell { position: relative; display: grid; place-items: center; min-width: 0; aspect-ratio: 1; border: 1px solid #fff9; border-radius: 10px; }
+.prog-cell.mark::after, .prog-cell.trail::after { content: ''; position: absolute; width: 24%; height: 24%; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #0002; }
+.prog-cell.trail::after { background: #ffd43b; }
+.prog-treat { padding: 0; background: #ffdeeb; }
+.prog-treat::after { display: none; }
+.prog-treat .pic, .prog-pawn .pic { width: 82%; height: 82%; }
+.prog-treat.chosen { box-shadow: inset 0 0 0 4px var(--pink); }
+.prog-pawn { position: absolute; display: grid; place-items: center; width: calc(100% / var(--n)); aspect-ratio: 1; pointer-events: none; z-index: 2; transition: left 0.4s ease-in-out, top 0.4s ease-in-out; }
+.prog-pawn .pic { width: 92%; height: 92%; filter: drop-shadow(0 3px 3px #0003); transition: transform 0.2s; }
+.prog-pawn.flip .pic { transform: scaleX(-1); }
+.prog-intro { font-size: 34vmin; animation: bob 2s ease-in-out infinite; }
+.prog-mini { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; width: 62%; aspect-ratio: 1; }
+.prog-mini i { border-radius: 3px; }
+.prog-mini .pic { position: absolute; inset: 15%; width: 70%; height: 70%; }
+.continue .prog-mini { width: 56px; }
+@media (min-aspect-ratio: 4/3) {
+  .prog { --board: min(56vw, 100dvh - 190px, var(--n) * 130px); flex-direction: row; gap: 32px; }
+  .prog-steps { max-width: min(34vw, 360px); }
+}

@@ -11,6 +11,7 @@ export const help = {
         <li><b>Rekenen</b> (+ − =): addition and subtraction up to 10, comparing (big/small, more/fewer, first/last).</li>
         <li><b>Tijd</b> (calendar): days of the week (school days vs weekend), the seasons, the months.</li>
         <li><b>Puzzelen</b> (puzzle piece): patterns, "what goes together", "what comes first".</li>
+        <li><b>Coderen</b> (arrows): first steps in coding. Follow a row of arrows and predict where the animal ends up.</li>
         <li><b>Voortgang</b> (trophy): progress page (what she has done, accuracy, letters learned, stickers).</li>
         <li><b>▶️ rainbow button</b>: continues the last game she played.</li>
         <li>💖 = correct answers. ⭐ = a game finished <b>without any wrong answer</b>; one mistake means no star for that round, so random tapping doesn't pay off. Stars unlock stickers.</li>
@@ -239,6 +240,20 @@ export const help = {
         <li><b>kwartslag</b> (quarter turn to the right ↻): wrong options are turned the other way, upside down or mirrored.</li>
       </ul>
       <p>After a correct answer the picture slowly turns, so she can see it. Tip: turn a real toy or book together.</p>`,
+  },
+  pijlen: {
+    title: 'Volg de pijlen (Follow the arrows)',
+    html: `<p>The arrows are a small computer program. The animal starts in the top row and does the arrows one by one, one
+      square per arrow. <em>"Waar gaat de rups naartoe?"</em> ("Where does the caterpillar go?"). Nora works out the route
+      and taps the treat in the bottom row where it ends. Then the animal walks the program, so she can check it.</p>
+      <ul>
+        <li>Levels: 3×3 (3–4 arrows), 4×4 (5–6), 5×5 (6–8), 6×6 (9–11) and 7×7 (12–15). The last two also use the up arrow.</li>
+        <li>Follow the route with a finger. Tap an arrow to hear it (<em>omhoog, omlaag, naar links, naar rechts</em>)
+          and tick it off; tap a square to leave a mark. Neither counts as an answer.</li>
+        <li>Wrong tap: the animal walks part of the route as a hint, then she finishes it herself.</li>
+        <li>The favourite food is not always the answer: the mouse doesn't always go to the cheese!</li>
+        <li>Tip: play it for real. Put toys on floor tiles and give each other arrow instructions.</li>
+      </ul>`,
   },
   progress: {
     title: 'Progress',

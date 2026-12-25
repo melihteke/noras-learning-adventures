@@ -250,6 +250,10 @@ export const phrases = {
   gameDraaien: 'Draaien',
   draaiHalf: 'Hoe ziet het eruit als we het op zijn kop zetten?',
   draaiKwart: 'Hoe ziet het eruit als we het een kwartslag draaien?',
+  worldProgrammeren: 'Coderen',
+  gamePijlen: 'Volg de pijlen',
+  pijlIntro: 'Volg de pijlen, stap voor stap.',
+  pijlHulp: 'Kijk, ik help je een stukje. Ga dan zelf verder.',
 } as const;
 
 export type PhraseId = keyof typeof phrases;

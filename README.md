@@ -33,6 +33,7 @@ Themes follow the Dutch school year: School & Beroepen, Spot aan (Kinderboekenwe
 | | Draaien | What a picture looks like turned upside down / a quarter turn |
 | | Wat hoort bij elkaar? | "Wat hoort bij de regen?": picks the matching picture (Thuis, Beroepen, Herfst, Sinterklaas) |
 | | Wat komt eerst? | Puts 3 pictures in order (egg → chick → chicken), then hears the "eerst… dan… en dan…" story |
+| Coderen (arrows) | Volg de pijlen | Reads a row of arrows (a program) and predicts which treat in the bottom row the animal reaches; 3×3 with 3–4 arrows up to 7×7 with 12–15 ([programs.ts](src/content/programs.ts)) |
 
 World and game tiles use flat SVG icons ([src/icons.ts](src/icons.ts)) with a Dutch caption and a small English caption.
 Letter games are grouped as k g t (practised in class first), a b d e, f h j l, m n o p, r s v w and c i u z.
@@ -102,6 +103,7 @@ Edit [themes.ts](src/content/themes.ts) (`plural` makes a word usable in Tel mee
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
+| 0.8.0 | 2026-12-25 | Melih Teke | Coderen (coding) world with Volg de pijlen: follow an arrow program on a 3×3 to 7×7 board and find the treat |
 | 0.7.0 | 2026-11-30 | Melih Teke | Stars (and stickers) only for a set finished without mistakes; grey star + replay hint otherwise; progress page shows finishes with mistakes |
 | 0.6.0 | 2026-11-30 | Melih Teke | Getallen bouwen includes 11 and 12; optional counting 11–20 and sums up to 20 (not suggested by default); maze removed |
 | 0.5.0 | 2026-11-30 | Melih Teke | Fix iPad audio (shared unlocked audio element, service worker no longer caches MP3s); illustrated pairs, sequences and 32 stickers; Getallen bouwen; Zoek hetzelfde, Puzzelstukje, Wat is weg?, Schaduw, Draaien, Doolhof (removed in 0.6); more pattern levels; memory grid sizes; math view option; more rounds per game |
